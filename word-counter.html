@@ -1,0 +1,396 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Word Counter | Count Words & Characters - Ultimate Utility Nexus</title>
+    <meta name="description" content="Count words, characters, sentences, and paragraphs. Analyze text with reading time and keyword density. Free online word counter.">
+    <meta name="keywords" content="word counter, character counter, text analyzer, word count tool, character count, text statistics">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/word-counter.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%9D%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tool-header p {
+            color: var(--text-secondary);
+        }
+        .stats-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(150px, 1fr));
+            gap: 1rem;
+            margin-bottom: 1.5rem;
+        }
+        .stat-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-align: center;
+        }
+        .stat-card .value {
+            font-size: 2.5rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .stat-card .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-top: 0.25rem;
+        }
+        .editor-container {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+            margin-bottom: 1.5rem;
+        }
+        .editor-header {
+            background: var(--bg-card);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .editor-header h3 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .editor-actions button {
+            background: var(--bg-primary);
+            border: none;
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .editor-actions button:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        textarea {
+            width: 100%;
+            min-height: 300px;
+            padding: 1rem;
+            border: none;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            resize: vertical;
+            outline: none;
+        }
+        .keyword-density {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .keyword-density h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .keyword-list {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .keyword-item {
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+        }
+        .keyword-item .count {
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .footer-ad {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+        .info-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) {
+            .tool-header h1 { font-size: 1.8rem; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <a href="index.html#text-tools" class="back-link">← Back to Tools</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>📝 Word Counter</h1>
+            <p>Count words, characters, and analyze your text in real-time.</p>
+        </div>
+
+        <div class="stats-grid">
+            <div class="stat-card">
+                <div class="value" id="wordCount">0</div>
+                <div class="label">Words</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="charCount">0</div>
+                <div class="label">Characters</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="charCountNoSpace">0</div>
+                <div class="label">Characters (no spaces)</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="sentenceCount">0</div>
+                <div class="label">Sentences</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="paragraphCount">0</div>
+                <div class="label">Paragraphs</div>
+            </div>
+            <div class="stat-card">
+                <div class="value" id="readingTime">0s</div>
+                <div class="label">Reading Time</div>
+            </div>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-header">
+                <h3>Type or paste your text</h3>
+                <div class="editor-actions">
+                    <button onclick="pasteText()">Paste</button>
+                    <button onclick="clearText()">Clear</button>
+                    <button onclick="loadSample()">Sample</button>
+                </div>
+            </div>
+            <textarea id="textInput" placeholder="Start typing or paste your text here..."></textarea>
+        </div>
+
+        <div class="keyword-density">
+            <h3>Top Keywords</h3>
+            <div class="keyword-list" id="keywordList">
+                <span style="color: var(--text-secondary);">Type something to see keyword analysis</span>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>About Word Counter</h2>
+            <p>Analyze your text with detailed statistics. Perfect for writers, students, and content creators.</p>
+            <p><strong>Features:</strong></p>
+            <p>• Real-time word and character counting<br>
+            • Sentence and paragraph analysis<br>
+            • Estimated reading time<br>
+            • Keyword density analysis<br>
+            • 100% client-side processing</p>
+        </div>
+    </div>
+
+    <div class="footer-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <script>
+        const textInput = document.getElementById('textInput');
+        const wordCount = document.getElementById('wordCount');
+        const charCount = document.getElementById('charCount');
+        const charCountNoSpace = document.getElementById('charCountNoSpace');
+        const sentenceCount = document.getElementById('sentenceCount');
+        const paragraphCount = document.getElementById('paragraphCount');
+        const readingTime = document.getElementById('readingTime');
+        const keywordList = document.getElementById('keywordList');
+
+        textInput.addEventListener('input', analyzeText);
+
+        function analyzeText() {
+            const text = textInput.value;
+            
+            // Word count
+            const words = text.trim() === '' ? 0 : text.trim().split(/\s+/).length;
+            wordCount.textContent = words;
+            
+            // Character counts
+            charCount.textContent = text.length;
+            charCountNoSpace.textContent = text.replace(/\s/g, '').length;
+            
+            // Sentence count
+            const sentences = text.trim() === '' ? 0 : text.split(/[.!?]+/).filter(s => s.trim().length > 0).length;
+            sentenceCount.textContent = sentences;
+            
+            // Paragraph count
+            const paragraphs = text.trim() === '' ? 0 : text.split(/\n\s*\n/).filter(p => p.trim().length > 0).length;
+            paragraphCount.textContent = paragraphs;
+            
+            // Reading time (average 200 words per minute)
+            const minutes = Math.ceil(words / 200);
+            if (minutes < 1) {
+                readingTime.textContent = '< 1 min';
+            } else {
+                readingTime.textContent = minutes + ' min';
+            }
+            
+            // Keyword analysis
+            analyzeKeywords(text);
+        }
+
+        function analyzeKeywords(text) {
+            if (text.trim() === '') {
+                keywordList.innerHTML = '<span style="color: var(--text-secondary);">Type something to see keyword analysis</span>';
+                return;
+            }
+            
+            // Common words to exclude
+            const stopWords = new Set(['the', 'a', 'an', 'and', 'or', 'but', 'in', 'on', 'at', 'to', 'for', 'of', 'with', 'by', 'is', 'are', 'was', 'were', 'be', 'been', 'being', 'have', 'has', 'had', 'do', 'does', 'did', 'will', 'would', 'could', 'should', 'may', 'might', 'must', 'can', 'this', 'that', 'these', 'those', 'i', 'you', 'he', 'she', 'it', 'we', 'they', 'me', 'him', 'her', 'us', 'them']);
+            
+            const words = text.toLowerCase().match(/\b[a-z]+\b/g) || [];
+            const wordFreq = {};
+            
+            words.forEach(word => {
+                if (word.length > 2 && !stopWords.has(word)) {
+                    wordFreq[word] = (wordFreq[word] || 0) + 1;
+                }
+            });
+            
+            const sortedWords = Object.entries(wordFreq)
+                .sort((a, b) => b[1] - a[1])
+                .slice(0, 10);
+            
+            if (sortedWords.length === 0) {
+                keywordList.innerHTML = '<span style="color: var(--text-secondary);">No significant keywords found</span>';
+                return;
+            }
+            
+            keywordList.innerHTML = sortedWords.map(([word, count]) => `
+                <div class="keyword-item">
+                    ${word} <span class="count">${count}</span>
+                </div>
+            `).join('');
+        }
+
+        async function pasteText() {
+            try {
+                const text = await navigator.clipboard.readText();
+                textInput.value = text;
+                analyzeText();
+            } catch (err) {
+                alert('Failed to read clipboard');
+            }
+        }
+
+        function clearText() {
+            textInput.value = '';
+            analyzeText();
+        }
+
+        function loadSample() {
+            textInput.value = `The quick brown fox jumps over the lazy dog. This pangram contains every letter of the English alphabet at least once. Pangrams are often used for testing fonts, keyboards, and other text-related tools.
+
+Word counters are essential tools for writers, students, and professionals. They help you track your progress, meet word count requirements, and analyze your writing style. Many platforms have specific word limits for posts, articles, and submissions.
+
+Reading time estimates help readers decide whether they have time to read an article. The average adult reads about 200-250 words per minute. This sample text should take about 30 seconds to read.`;
+            analyzeText();
+        }
+    </script>
+</body>
+</html>

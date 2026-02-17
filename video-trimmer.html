@@ -1,0 +1,319 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Online Video Trimmer - Trim and cut videos without uploading. Precise start/end controls, multiple formats supported, 100% client-side processing.">
+    <meta name="keywords" content="video trimmer, cut video online, video cutter, trim video, video editor, online video trimmer, free video cutter, clip video, video splitter, mp4 trimmer">
+    <title>Video Trimmer | Ultimate Utility Nexus</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .header-ad { background: var(--bg-secondary); padding: 10px; text-align: center; border-bottom: 1px solid var(--bg-card); }
+        .ad-banner { background: linear-gradient(135deg, var(--bg-card), #475569); padding: 8px 20px; border-radius: 8px; display: inline-block; font-size: 0.85rem; color: var(--accent); }
+        nav { background: var(--bg-secondary); padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--bg-card); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        .back-link { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 2rem; margin-bottom: 10px; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .upload-area {
+            border: 2px dashed var(--bg-card); border-radius: 16px; padding: 40px 30px;
+            text-align: center; background: var(--bg-secondary); transition: all 0.3s; cursor: pointer;
+        }
+        .upload-area:hover, .upload-area.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.05); }
+        .upload-icon { font-size: 3rem; margin-bottom: 15px; }
+        #fileInput { display: none; }
+        .video-container { background: var(--bg-secondary); border-radius: 16px; padding: 20px; margin-top: 20px; display: none; border: 1px solid var(--bg-card); }
+        .video-container.show { display: block; }
+        video { width: 100%; border-radius: 10px; }
+        .trim-controls { background: var(--bg-card); border-radius: 12px; padding: 20px; margin-top: 20px; }
+        .trim-controls h3 { color: var(--accent); margin-bottom: 15px; }
+        .time-display { display: flex; justify-content: space-between; margin-bottom: 15px; font-family: monospace; font-size: 1.1rem; }
+        .range-container { position: relative; height: 40px; margin-bottom: 20px; }
+        .range-track { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; height: 8px; background: var(--bg-secondary); border-radius: 4px; }
+        .range-fill { position: absolute; top: 50%; transform: translateY(-50%); height: 8px; background: var(--accent); border-radius: 4px; }
+        .range-input { position: absolute; top: 50%; transform: translateY(-50%); width: 100%; height: 20px; -webkit-appearance: none; background: transparent; pointer-events: none; }
+        .range-input::-webkit-slider-thumb { -webkit-appearance: none; width: 20px; height: 20px; background: var(--accent); border-radius: 50%; cursor: pointer; pointer-events: auto; border: 3px solid var(--text-primary); }
+        .range-input::-moz-range-thumb { width: 20px; height: 20px; background: var(--accent); border-radius: 50%; cursor: pointer; pointer-events: auto; border: 3px solid var(--text-primary); }
+        .btn-group { display: flex; gap: 10px; flex-wrap: wrap; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white; border: none; padding: 12px 30px; border-radius: 10px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; flex: 1; min-width: 120px;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3); }
+        .btn-secondary {
+            background: var(--bg-secondary); color: var(--text-primary); border: 1px solid var(--bg-card);
+            padding: 12px 25px; border-radius: 10px; font-size: 1rem; cursor: pointer; transition: all 0.3s;
+        }
+        .btn-secondary:hover { background: var(--accent); }
+        .processing-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95); display: none;
+            flex-direction: column; align-items: center; justify-content: center; z-index: 1000;
+        }
+        .processing-overlay.active { display: flex; }
+        .spinner { width: 60px; height: 60px; border: 4px solid var(--bg-card); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .processing-text { font-size: 1.2rem; color: var(--accent); margin-bottom: 30px; }
+        .ad-slot { background: var(--bg-card); padding: 20px 40px; border-radius: 10px; text-align: center; color: var(--text-secondary); }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); display: none;
+            align-items: center; justify-content: center; z-index: 1001;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--bg-secondary); border-radius: 16px; padding: 30px; max-width: 400px; width: 90%; text-align: center; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; }
+        .modal-close:hover { color: var(--danger); }
+        .modal-ad { background: var(--bg-card); padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .success-icon { font-size: 3rem; color: var(--success); margin-bottom: 15px; }
+        .info-section { background: var(--bg-secondary); border-radius: 12px; padding: 20px; margin-top: 30px; border: 1px solid var(--bg-card); }
+        .info-section h3 { color: var(--accent); margin-bottom: 10px; }
+        .info-section ul { margin-left: 20px; color: var(--text-secondary); }
+        .info-section li { margin-bottom: 5px; }
+        @media (max-width: 768px) { .btn-group { flex-direction: column; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Premium Digital Solutions for Modern Businesses</div>
+    </div>
+    
+    <nav>
+        <a href="index.html" class="logo">⚡ Ultimate Utility Nexus</a>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>✂️ Video Trimmer</h1>
+            <p>Trim and cut videos with precision - no upload required</p>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">🎬</div>
+            <div>Drop your video here or click to browse</div>
+            <small style="color: var(--text-secondary);">Supports MP4, MOV, WebM, AVI</small>
+            <input type="file" id="fileInput" accept="video/*">
+        </div>
+
+        <div class="video-container" id="videoContainer">
+            <video id="videoPlayer" controls></video>
+            
+            <div class="trim-controls">
+                <h3>🎛️ Trim Settings</h3>
+                <div class="time-display">
+                    <span>Start: <span id="startTime">00:00</span></span>
+                    <span>Duration: <span id="duration">00:00</span></span>
+                    <span>End: <span id="endTime">00:00</span></span>
+                </div>
+                <div class="range-container">
+                    <div class="range-track"></div>
+                    <div class="range-fill" id="rangeFill"></div>
+                    <input type="range" class="range-input" id="startSlider" min="0" max="100" value="0" step="0.1">
+                    <input type="range" class="range-input" id="endSlider" min="0" max="100" value="100" step="0.1">
+                </div>
+                <div class="btn-group">
+                    <button class="btn-secondary" id="playSegmentBtn">▶ Play Selection</button>
+                    <button class="btn-primary" id="trimBtn">✂️ Trim Video</button>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ How to Use</h3>
+            <ul>
+                <li>Upload your video file (MP4, MOV, WebM, AVI supported)</li>
+                <li>Use the sliders to set start and end trim points</li>
+                <li>Click "Play Selection" to preview the trimmed segment</li>
+                <li>Click "Trim Video" to process and download</li>
+                <li>All processing happens in your browser - no server upload</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="spinner"></div>
+        <div class="processing-text">Trimming Video...</div>
+        <div class="ad-slot">📢 Advertisement Space - Contact JIBAN70</div>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="success-icon">✓</div>
+            <h3>Video Trimmed!</h3>
+            <div class="modal-ad">📢 SPONSOR JIBAN70 - Professional Video Editing</div>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Your trimmed video is ready</p>
+            <button class="btn-primary" id="downloadBtn">⬇ Download</button>
+        </div>
+    </div>
+
+    <div class="header-ad" style="margin-top: 40px;">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Transform Your Digital Presence Today</div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const videoContainer = document.getElementById('videoContainer');
+        const videoPlayer = document.getElementById('videoPlayer');
+        const startSlider = document.getElementById('startSlider');
+        const endSlider = document.getElementById('endSlider');
+        const rangeFill = document.getElementById('rangeFill');
+        const startTime = document.getElementById('startTime');
+        const endTime = document.getElementById('endTime');
+        const duration = document.getElementById('duration');
+        const trimBtn = document.getElementById('trimBtn');
+        const playSegmentBtn = document.getElementById('playSegmentBtn');
+        const processingOverlay = document.getElementById('processingOverlay');
+        const successModal = document.getElementById('successModal');
+        const modalClose = document.getElementById('modalClose');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let videoDuration = 0;
+        let trimmedBlob = null;
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length) handleFile(e.target.files[0]); });
+
+        function formatTime(seconds) {
+            const mins = Math.floor(seconds / 60);
+            const secs = Math.floor(seconds % 60);
+            return `${mins.toString().padStart(2, '0')}:${secs.toString().padStart(2, '0')}`;
+        }
+
+        function handleFile(file) {
+            const url = URL.createObjectURL(file);
+            videoPlayer.src = url;
+            videoContainer.classList.add('show');
+            uploadArea.style.display = 'none';
+            
+            videoPlayer.onloadedmetadata = () => {
+                videoDuration = videoPlayer.duration;
+                startSlider.max = videoDuration;
+                endSlider.max = videoDuration;
+                endSlider.value = videoDuration;
+                duration.textContent = formatTime(videoDuration);
+                updateRange();
+            };
+        }
+
+        function updateRange() {
+            let start = parseFloat(startSlider.value);
+            let end = parseFloat(endSlider.value);
+            
+            if (start > end) {
+                const temp = start;
+                start = end;
+                end = temp;
+            }
+            
+            const left = (start / videoDuration) * 100;
+            const width = ((end - start) / videoDuration) * 100;
+            rangeFill.style.left = left + '%';
+            rangeFill.style.width = width + '%';
+            
+            startTime.textContent = formatTime(start);
+            endTime.textContent = formatTime(end);
+        }
+
+        startSlider.addEventListener('input', updateRange);
+        endSlider.addEventListener('input', updateRange);
+
+        playSegmentBtn.addEventListener('click', () => {
+            const start = parseFloat(startSlider.value);
+            videoPlayer.currentTime = start;
+            videoPlayer.play();
+            
+            const checkEnd = () => {
+                const end = parseFloat(endSlider.value);
+                if (videoPlayer.currentTime >= end) {
+                    videoPlayer.pause();
+                    videoPlayer.removeEventListener('timeupdate', checkEnd);
+                }
+            };
+            videoPlayer.addEventListener('timeupdate', checkEnd);
+        });
+
+        trimBtn.addEventListener('click', async () => {
+            processingOverlay.classList.add('active');
+            
+            const start = Math.min(parseFloat(startSlider.value), parseFloat(endSlider.value));
+            const end = Math.max(parseFloat(startSlider.value), parseFloat(endSlider.value));
+            
+            try {
+                const stream = videoPlayer.captureStream ? videoPlayer.captureStream() : videoPlayer.mozCaptureStream();
+                const mediaRecorder = new MediaRecorder(stream, { mimeType: 'video/webm' });
+                const chunks = [];
+                
+                mediaRecorder.ondataavailable = (e) => { if (e.data.size > 0) chunks.push(e.data); };
+                mediaRecorder.onstop = () => {
+                    trimmedBlob = new Blob(chunks, { type: 'video/mp4' });
+                    processingOverlay.classList.remove('active');
+                    successModal.classList.add('active');
+                };
+                
+                videoPlayer.currentTime = start;
+                await new Promise(r => setTimeout(r, 500));
+                
+                mediaRecorder.start(100);
+                videoPlayer.play();
+                
+                const stopAtEnd = () => {
+                    if (videoPlayer.currentTime >= end) {
+                        mediaRecorder.stop();
+                        videoPlayer.pause();
+                        videoPlayer.removeEventListener('timeupdate', stopAtEnd);
+                    }
+                };
+                videoPlayer.addEventListener('timeupdate', stopAtEnd);
+                
+            } catch (error) {
+                processingOverlay.classList.remove('active');
+                alert('Trimming error: ' + error.message);
+            }
+        });
+
+        modalClose.addEventListener('click', () => successModal.classList.remove('active'));
+        
+        downloadBtn.addEventListener('click', () => {
+            if (trimmedBlob) {
+                const url = URL.createObjectURL(trimmedBlob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'trimmed-video.mp4';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        });
+    </script>
+</body>
+</html>

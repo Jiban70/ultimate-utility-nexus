@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Diff Checker | Compare Text & Code - Ultimate Utility Nexus</title>
+    <meta name="description" content="Compare two texts or code files and see the differences. Free online diff tool with side-by-side comparison.">
+    <meta name="keywords" content="diff checker, text comparison, code comparison, compare files, diff tool, online diff">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/diff-checker.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%9A%96%EF%B8%8F%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tool-header p {
+            color: var(--text-secondary);
+        }
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1.5rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-primary);
+        }
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .editor-container { grid-template-columns: 1fr; }
+        }
+        .editor-panel {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .editor-header {
+            background: var(--bg-card);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .editor-header h3 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .editor-actions button {
+            background: var(--bg-primary);
+            border: none;
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .editor-actions button:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        textarea {
+            width: 100%;
+            min-height: 200px;
+            padding: 1rem;
+            border: none;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+        }
+        .diff-result {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 1rem;
+            display: none;
+        }
+        .diff-result.active {
+            display: block;
+        }
+        .diff-result h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .diff-content {
+            font-family: 'Consolas', monospace;
+            font-size: 14px;
+            line-height: 1.8;
+        }
+        .diff-line {
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        .diff-added {
+            background: rgba(34, 197, 94, 0.2);
+            color: var(--success);
+        }
+        .diff-removed {
+            background: rgba(239, 68, 68, 0.2);
+            color: var(--danger);
+        }
+        .diff-unchanged {
+            color: var(--text-secondary);
+        }
+        .diff-stats {
+            display: flex;
+            gap: 2rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .diff-stat {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .diff-stat .added { color: var(--success); }
+        .diff-stat .removed { color: var(--danger); }
+        .legend {
+            display: flex;
+            gap: 1rem;
+            margin-bottom: 1rem;
+            flex-wrap: wrap;
+        }
+        .legend-item {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            font-size: 0.9rem;
+        }
+        .legend-color {
+            width: 20px;
+            height: 20px;
+            border-radius: 4px;
+        }
+        .legend-added { background: rgba(34, 197, 94, 0.3); }
+        .legend-removed { background: rgba(239, 68, 68, 0.3); }
+        .footer-ad {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+        .info-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) {
+            .tool-header h1 { font-size: 1.8rem; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <a href="index.html#dev-tools" class="back-link">← Back to Tools</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>⚖️ Diff Checker</h1>
+            <p>Compare two texts or code files and see the differences.</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="compareBtn">Compare</button>
+            <button class="btn btn-secondary" id="clearBtn">Clear</button>
+            <button class="btn btn-secondary" id="sampleBtn">Load Sample</button>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <h3>Original Text</h3>
+                    <div class="editor-actions">
+                        <button onclick="pasteText('text1')">Paste</button>
+                    </div>
+                </div>
+                <textarea id="text1" placeholder="Enter original text here..."></textarea>
+            </div>
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <h3>Modified Text</h3>
+                    <div class="editor-actions">
+                        <button onclick="pasteText('text2')">Paste</button>
+                    </div>
+                </div>
+                <textarea id="text2" placeholder="Enter modified text here..."></textarea>
+            </div>
+        </div>
+
+        <div class="diff-result" id="diffResult">
+            <h3>Difference Result</h3>
+            <div class="diff-stats" id="diffStats"></div>
+            <div class="legend">
+                <div class="legend-item">
+                    <div class="legend-color legend-added"></div>
+                    <span>Added</span>
+                </div>
+                <div class="legend-item">
+                    <div class="legend-color legend-removed"></div>
+                    <span>Removed</span>
+                </div>
+            </div>
+            <div class="diff-content" id="diffContent"></div>
+        </div>
+
+        <div class="info-section">
+            <h2>About Diff Checker</h2>
+            <p>Compare two texts or code files to find differences. Perfect for code reviews, document comparison, and tracking changes.</p>
+            <p><strong>Features:</strong></p>
+            <p>• Line-by-line comparison<br>
+            • Highlight added and removed content<br>
+            • Statistics on changes<br>
+            • 100% client-side processing<br>
+            • Support for any text format</p>
+        </div>
+    </div>
+
+    <div class="footer-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <script>
+        const text1 = document.getElementById('text1');
+        const text2 = document.getElementById('text2');
+        const compareBtn = document.getElementById('compareBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const sampleBtn = document.getElementById('sampleBtn');
+        const diffResult = document.getElementById('diffResult');
+        const diffStats = document.getElementById('diffStats');
+        const diffContent = document.getElementById('diffContent');
+
+        compareBtn.addEventListener('click', compareTexts);
+        clearBtn.addEventListener('click', clearTexts);
+        sampleBtn.addEventListener('click', loadSample);
+
+        function compareTexts() {
+            const lines1 = text1.value.split('\n');
+            const lines2 = text2.value.split('\n');
+            
+            let added = 0;
+            let removed = 0;
+            let html = '';
+            
+            const maxLines = Math.max(lines1.length, lines2.length);
+            
+            for (let i = 0; i < maxLines; i++) {
+                const line1 = lines1[i] || '';
+                const line2 = lines2[i] || '';
+                
+                if (line1 === line2) {
+                    html += `<div class="diff-line diff-unchanged"> ${escapeHtml(line1)}</div>`;
+                } else {
+                    if (line1) {
+                        html += `<div class="diff-line diff-removed">- ${escapeHtml(line1)}</div>`;
+                        removed++;
+                    }
+                    if (line2) {
+                        html += `<div class="diff-line diff-added">+ ${escapeHtml(line2)}</div>`;
+                        added++;
+                    }
+                }
+            }
+            
+            diffStats.innerHTML = `
+                <div class="diff-stat"><span class="added">+${added}</span> lines added</div>
+                <div class="diff-stat"><span class="removed">-${removed}</span> lines removed</div>
+            `;
+            
+            diffContent.innerHTML = html;
+            diffResult.classList.add('active');
+        }
+
+        function escapeHtml(text) {
+            const div = document.createElement('div');
+            div.textContent = text;
+            return div.innerHTML;
+        }
+
+        function clearTexts() {
+            text1.value = '';
+            text2.value = '';
+            diffResult.classList.remove('active');
+        }
+
+        function loadSample() {
+            text1.value = `function greet(name) {
+    console.log("Hello, " + name + "!");
+}
+
+greet("World");
+
+// Old implementation
+var message = "Welcome";`;
+
+            text2.value = `function greet(name) {
+    console.log(\`Hello, \${name}!\`);
+}
+
+greet("World");
+
+// New implementation with template literals
+const message = \`Welcome, \${name}!\`;
+
+// Added new feature
+function farewell(name) {
+    console.log(\`Goodbye, \${name}!\`);
+}`;
+            
+            compareTexts();
+        }
+
+        async function pasteText(targetId) {
+            try {
+                const text = await navigator.clipboard.readText();
+                document.getElementById(targetId).value = text;
+            } catch (err) {
+                alert('Failed to read clipboard');
+            }
+        }
+    </script>
+</body>
+</html>

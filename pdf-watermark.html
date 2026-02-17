@@ -1,0 +1,389 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free PDF Watermark Tool - Add text or image watermarks to PDF files. Customizable position, opacity, and rotation. 100% client-side processing.">
+    <meta name="keywords" content="PDF watermark, add watermark to PDF, PDF watermark tool, text watermark, image watermark, PDF branding, PDF stamp, watermark generator, online PDF watermark, free PDF watermark">
+    <title>PDF Watermark | Ultimate Utility Nexus</title>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .header-ad { background: var(--bg-secondary); padding: 10px; text-align: center; border-bottom: 1px solid var(--bg-card); }
+        .ad-banner { background: linear-gradient(135deg, var(--bg-card), #475569); padding: 8px 20px; border-radius: 8px; display: inline-block; font-size: 0.85rem; color: var(--accent); }
+        nav { background: var(--bg-secondary); padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--bg-card); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        .back-link { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 2rem; margin-bottom: 10px; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .upload-area {
+            border: 2px dashed var(--bg-card); border-radius: 16px; padding: 50px 30px;
+            text-align: center; background: var(--bg-secondary); transition: all 0.3s; cursor: pointer;
+        }
+        .upload-area:hover, .upload-area.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.05); }
+        .upload-icon { font-size: 3rem; margin-bottom: 15px; }
+        #fileInput { display: none; }
+        .file-info { background: var(--bg-card); padding: 15px 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .file-info.show { display: block; }
+        .watermark-options { background: var(--bg-secondary); border-radius: 16px; padding: 25px; margin-top: 20px; border: 1px solid var(--bg-card); display: none; }
+        .watermark-options.show { display: block; }
+        .watermark-type { display: flex; gap: 15px; margin-bottom: 20px; }
+        .type-btn { flex: 1; padding: 15px; background: var(--bg-card); border: 2px solid transparent; border-radius: 10px; color: var(--text-primary); cursor: pointer; transition: all 0.3s; }
+        .type-btn:hover { border-color: var(--accent); }
+        .type-btn.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; color: var(--text-secondary); }
+        .form-group input, .form-group select {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--bg-card);
+            border-radius: 8px; background: var(--bg-card); color: var(--text-primary);
+            font-size: 1rem;
+        }
+        .form-group input:focus, .form-group select:focus { outline: none; border-color: var(--accent); }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .color-picker-wrapper { display: flex; align-items: center; gap: 10px; }
+        .color-picker-wrapper input[type="color"] { width: 50px; height: 40px; border: none; border-radius: 8px; cursor: pointer; }
+        .preview-box { background: var(--bg-card); border-radius: 10px; padding: 40px; text-align: center; margin: 20px 0; min-height: 150px; display: flex; align-items: center; justify-content: center; position: relative; overflow: hidden; }
+        .preview-watermark { font-size: 2rem; opacity: 0.5; pointer-events: none; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white; border: none; padding: 15px 40px; border-radius: 10px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; width: 100%;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .processing-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95); display: none;
+            flex-direction: column; align-items: center; justify-content: center; z-index: 1000;
+        }
+        .processing-overlay.active { display: flex; }
+        .spinner { width: 60px; height: 60px; border: 4px solid var(--bg-card); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .processing-text { font-size: 1.2rem; color: var(--accent); margin-bottom: 30px; }
+        .ad-slot { background: var(--bg-card); padding: 20px 40px; border-radius: 10px; text-align: center; color: var(--text-secondary); }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); display: none;
+            align-items: center; justify-content: center; z-index: 1001;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--bg-secondary); border-radius: 16px; padding: 30px; max-width: 400px; width: 90%; text-align: center; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; }
+        .modal-close:hover { color: var(--danger); }
+        .modal-ad { background: var(--bg-card); padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .success-icon { font-size: 3rem; color: var(--success); margin-bottom: 15px; }
+        .info-section { background: var(--bg-secondary); border-radius: 12px; padding: 20px; margin-top: 30px; border: 1px solid var(--bg-card); }
+        .info-section h3 { color: var(--accent); margin-bottom: 10px; }
+        .info-section ul { margin-left: 20px; color: var(--text-secondary); }
+        .info-section li { margin-bottom: 5px; }
+        @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Premium Digital Solutions for Modern Businesses</div>
+    </div>
+    
+    <nav>
+        <a href="index.html" class="logo">⚡ Ultimate Utility Nexus</a>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>💧 PDF Watermark</h1>
+            <p>Add text or image watermarks to your PDF files</p>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📄</div>
+            <div>Drop your PDF here or click to browse</div>
+            <small style="color: var(--text-secondary);">Maximum file size: 50MB</small>
+            <input type="file" id="fileInput" accept=".pdf">
+        </div>
+
+        <div class="file-info" id="fileInfo">
+            <strong>📄 Selected:</strong> <span id="fileName"></span> (<span id="fileSize"></span>)
+        </div>
+
+        <div class="watermark-options" id="watermarkOptions">
+            <div class="watermark-type">
+                <button class="type-btn active" data-type="text">📝 Text Watermark</button>
+                <button class="type-btn" data-type="image">🖼️ Image Watermark</button>
+            </div>
+
+            <div id="textOptions">
+                <div class="form-group">
+                    <label for="watermarkText">Watermark Text</label>
+                    <input type="text" id="watermarkText" placeholder="e.g., CONFIDENTIAL" value="CONFIDENTIAL">
+                </div>
+                <div class="form-row">
+                    <div class="form-group">
+                        <label for="textColor">Text Color</label>
+                        <div class="color-picker-wrapper">
+                            <input type="color" id="textColor" value="#999999">
+                            <span id="colorValue">#999999</span>
+                        </div>
+                    </div>
+                    <div class="form-group">
+                        <label for="fontSize">Font Size</label>
+                        <input type="number" id="fontSize" value="48" min="12" max="200">
+                    </div>
+                </div>
+            </div>
+
+            <div id="imageOptions" style="display: none;">
+                <div class="form-group">
+                    <label for="imageInput">Upload Watermark Image</label>
+                    <input type="file" id="imageInput" accept="image/*">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="position">Position</label>
+                    <select id="position">
+                        <option value="center">Center</option>
+                        <option value="top-left">Top Left</option>
+                        <option value="top-right">Top Right</option>
+                        <option value="bottom-left">Bottom Left</option>
+                        <option value="bottom-right">Bottom Right</option>
+                        <option value="tile">Tiled (Repeat)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="opacity">Opacity (%)</label>
+                    <input type="number" id="opacity" value="30" min="1" max="100">
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="rotation">Rotation (degrees)</label>
+                    <input type="number" id="rotation" value="45" min="-180" max="180">
+                </div>
+                <div class="form-group">
+                    <label for="pages">Apply to Pages</label>
+                    <select id="pages">
+                        <option value="all">All Pages</option>
+                        <option value="first">First Page Only</option>
+                        <option value="last">Last Page Only</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="preview-box" id="previewBox">
+                <div class="preview-watermark" id="previewWatermark">CONFIDENTIAL</div>
+            </div>
+
+            <button class="btn-primary" id="applyBtn">💧 Apply Watermark</button>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ About PDF Watermarking</h3>
+            <ul>
+                <li>Add text or image watermarks to protect your documents</li>
+                <li>Customize position, opacity, and rotation</li>
+                <li>Apply to all pages or specific pages</li>
+                <li>Great for branding, confidentiality marks, or draft indicators</li>
+                <li>All processing happens in your browser</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="spinner"></div>
+        <div class="processing-text">Applying Watermark...</div>
+        <div class="ad-slot">📢 Advertisement Space - Contact JIBAN70</div>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="success-icon">✓</div>
+            <h3>Watermark Applied!</h3>
+            <div class="modal-ad">📢 SPONSOR JIBAN70 - Professional PDF Tools</div>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Your watermarked PDF is ready</p>
+            <button class="btn-primary" id="downloadBtn">⬇ Download</button>
+        </div>
+    </div>
+
+    <div class="header-ad" style="margin-top: 40px;">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Transform Your Digital Presence Today</div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const watermarkOptions = document.getElementById('watermarkOptions');
+        const applyBtn = document.getElementById('applyBtn');
+        const processingOverlay = document.getElementById('processingOverlay');
+        const successModal = document.getElementById('successModal');
+        const modalClose = document.getElementById('modalClose');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let selectedFile = null;
+        let watermarkedBytes = null;
+        let watermarkType = 'text';
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length) handleFile(e.target.files[0]); });
+
+        document.querySelectorAll('.type-btn').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.type-btn').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                watermarkType = btn.dataset.type;
+                document.getElementById('textOptions').style.display = watermarkType === 'text' ? 'block' : 'none';
+                document.getElementById('imageOptions').style.display = watermarkType === 'image' ? 'block' : 'none';
+                updatePreview();
+            });
+        });
+
+        function formatSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function handleFile(file) {
+            if (file.size > 50 * 1024 * 1024) {
+                alert('File too large. Maximum size is 50MB.');
+                return;
+            }
+            
+            selectedFile = file;
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatSize(file.size);
+            
+            fileInfo.classList.add('show');
+            watermarkOptions.classList.add('show');
+        }
+
+        function updatePreview() {
+            const preview = document.getElementById('previewWatermark');
+            const text = document.getElementById('watermarkText').value;
+            const color = document.getElementById('textColor').value;
+            const opacity = document.getElementById('opacity').value / 100;
+            const rotation = document.getElementById('rotation').value;
+            const fontSize = document.getElementById('fontSize').value;
+            
+            preview.textContent = text;
+            preview.style.color = color;
+            preview.style.opacity = opacity;
+            preview.style.transform = `rotate(${rotation}deg)`;
+            preview.style.fontSize = fontSize + 'px';
+        }
+
+        document.getElementById('watermarkText').addEventListener('input', updatePreview);
+        document.getElementById('textColor').addEventListener('input', (e) => {
+            document.getElementById('colorValue').textContent = e.target.value;
+            updatePreview();
+        });
+        document.getElementById('opacity').addEventListener('input', updatePreview);
+        document.getElementById('rotation').addEventListener('input', updatePreview);
+        document.getElementById('fontSize').addEventListener('input', updatePreview);
+
+        applyBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+            
+            processingOverlay.classList.add('active');
+            
+            try {
+                const { PDFDocument, rgb, degrees } = PDFLib;
+                const arrayBuffer = await selectedFile.arrayBuffer();
+                const pdfDoc = await PDFDocument.load(arrayBuffer);
+                const pages = pdfDoc.getPages();
+                
+                const pagesOption = document.getElementById('pages').value;
+                let targetPages = pages;
+                
+                if (pagesOption === 'first') targetPages = [pages[0]];
+                else if (pagesOption === 'last') targetPages = [pages[pages.length - 1]];
+                
+                const text = document.getElementById('watermarkText').value;
+                const colorHex = document.getElementById('textColor').value;
+                const r = parseInt(colorHex.slice(1, 3), 255) / 255;
+                const g = parseInt(colorHex.slice(3, 5), 255) / 255;
+                const b = parseInt(colorHex.slice(5, 7), 255) / 255;
+                const opacity = document.getElementById('opacity').value / 100;
+                const rotation = parseInt(document.getElementById('rotation').value);
+                const fontSize = parseInt(document.getElementById('fontSize').value);
+                
+                for (const page of targetPages) {
+                    const { width, height } = page.getSize();
+                    let x = width / 2;
+                    let y = height / 2;
+                    
+                    const position = document.getElementById('position').value;
+                    if (position === 'top-left') { x = 100; y = height - 100; }
+                    else if (position === 'top-right') { x = width - 100; y = height - 100; }
+                    else if (position === 'bottom-left') { x = 100; y = 100; }
+                    else if (position === 'bottom-right') { x = width - 100; y = 100; }
+                    
+                    page.drawText(text, {
+                        x, y, size: fontSize,
+                        color: rgb(r, g, b),
+                        rotate: degrees(rotation),
+                        opacity
+                    });
+                }
+                
+                watermarkedBytes = await pdfDoc.save();
+                
+                processingOverlay.classList.remove('active');
+                successModal.classList.add('active');
+            } catch (error) {
+                processingOverlay.classList.remove('active');
+                alert('Error applying watermark: ' + error.message);
+            }
+        });
+
+        modalClose.addEventListener('click', () => successModal.classList.remove('active'));
+        
+        downloadBtn.addEventListener('click', () => {
+            if (watermarkedBytes) {
+                const blob = new Blob([watermarkedBytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = selectedFile.name.replace('.pdf', '_watermarked.pdf');
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        });
+
+        updatePreview();
+    </script>
+</body>
+</html>

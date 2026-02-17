@@ -1,0 +1,8 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://jiban70.github.io/ultimate-utility-nexus/sitemap.xml
+
+# SEO Optimized for Ultimate Utility Nexus
+# 40+ Free Online Tools - Image, PDF, Video, Audio, Developer Utilities
+# Keywords: free online tools, PDF converter, image converter, video converter, developer tools, utility tools, online converter, free utilities, web tools, file converter, image resizer, PDF merger, QR generator, password generator, JSON formatter, CSV converter, unit converter, loan calculator, word counter, screen recorder, video trimmer, audio trimmer, HEIC converter, WebP converter, SVG converter, favicon generator, color picker, EXIF viewer, DPI converter, aspect ratio calculator, bulk image resize, timezone scheduler, duplicate remover, find replace, privacy policy generator, UUID generator, Base64 encoder, HTML beautifier, SQL formatter, diff checker, cron visualizer, ZIP creator, speed test, secure password

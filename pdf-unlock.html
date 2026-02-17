@@ -1,0 +1,283 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free PDF Unlocker - Remove password protection from PDF files. Unlock restricted PDFs for printing, editing, and copying. 100% client-side processing.">
+    <meta name="keywords" content="PDF unlocker, remove PDF password, unlock PDF, PDF password remover, decrypt PDF, PDF restriction remover, free PDF unlock, PDF security remover, unprotect PDF, PDF decryption">
+    <title>PDF Unlocker | Ultimate Utility Nexus</title>
+    <script src="https://unpkg.com/pdf-lib@1.17.1/dist/pdf-lib.min.js"></script>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .header-ad { background: var(--bg-secondary); padding: 10px; text-align: center; border-bottom: 1px solid var(--bg-card); }
+        .ad-banner { background: linear-gradient(135deg, var(--bg-card), #475569); padding: 8px 20px; border-radius: 8px; display: inline-block; font-size: 0.85rem; color: var(--accent); }
+        nav { background: var(--bg-secondary); padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--bg-card); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        .back-link { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 2rem; margin-bottom: 10px; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .upload-area {
+            border: 2px dashed var(--bg-card); border-radius: 16px; padding: 50px 30px;
+            text-align: center; background: var(--bg-secondary); transition: all 0.3s; cursor: pointer;
+        }
+        .upload-area:hover, .upload-area.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.05); }
+        .upload-icon { font-size: 3rem; margin-bottom: 15px; }
+        #fileInput { display: none; }
+        .file-info { background: var(--bg-card); padding: 15px 20px; border-radius: 10px; margin-top: 20px; display: none; }
+        .file-info.show { display: block; }
+        .unlock-options { background: var(--bg-secondary); border-radius: 16px; padding: 25px; margin-top: 20px; border: 1px solid var(--bg-card); display: none; }
+        .unlock-options.show { display: block; }
+        .password-input { margin-bottom: 20px; }
+        .password-input label { display: block; margin-bottom: 8px; color: var(--text-secondary); }
+        .password-input input {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--bg-card);
+            border-radius: 8px; background: var(--bg-card); color: var(--text-primary);
+            font-size: 1rem;
+        }
+        .password-input input:focus { outline: none; border-color: var(--accent); }
+        .checkbox-group { margin-bottom: 20px; }
+        .checkbox-item { display: flex; align-items: center; gap: 10px; margin-bottom: 10px; }
+        .checkbox-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+        .warning-box { background: rgba(239, 68, 68, 0.1); border: 1px solid var(--danger); border-radius: 10px; padding: 15px; margin-bottom: 20px; color: var(--danger); font-size: 0.9rem; }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white; border: none; padding: 15px 40px; border-radius: 10px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s; width: 100%;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; }
+        .processing-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95); display: none;
+            flex-direction: column; align-items: center; justify-content: center; z-index: 1000;
+        }
+        .processing-overlay.active { display: flex; }
+        .spinner { width: 60px; height: 60px; border: 4px solid var(--bg-card); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .processing-text { font-size: 1.2rem; color: var(--accent); margin-bottom: 30px; }
+        .ad-slot { background: var(--bg-card); padding: 20px 40px; border-radius: 10px; text-align: center; color: var(--text-secondary); }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); display: none;
+            align-items: center; justify-content: center; z-index: 1001;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--bg-secondary); border-radius: 16px; padding: 30px; max-width: 400px; width: 90%; text-align: center; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; }
+        .modal-close:hover { color: var(--danger); }
+        .modal-ad { background: var(--bg-card); padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .success-icon { font-size: 3rem; color: var(--success); margin-bottom: 15px; }
+        .info-section { background: var(--bg-secondary); border-radius: 12px; padding: 20px; margin-top: 30px; border: 1px solid var(--bg-card); }
+        .info-section h3 { color: var(--accent); margin-bottom: 10px; }
+        .info-section ul { margin-left: 20px; color: var(--text-secondary); }
+        .info-section li { margin-bottom: 5px; }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Premium Digital Solutions for Modern Businesses</div>
+    </div>
+    
+    <nav>
+        <a href="index.html" class="logo">⚡ Ultimate Utility Nexus</a>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>🔓 PDF Unlocker</h1>
+            <p>Remove password protection and restrictions from PDF files</p>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">🔐</div>
+            <div>Drop your protected PDF here or click to browse</div>
+            <small style="color: var(--text-secondary);">Maximum file size: 50MB</small>
+            <input type="file" id="fileInput" accept=".pdf">
+        </div>
+
+        <div class="file-info" id="fileInfo">
+            <strong>📄 Selected:</strong> <span id="fileName"></span> (<span id="fileSize"></span>)
+        </div>
+
+        <div class="unlock-options" id="unlockOptions">
+            <div class="warning-box">
+                ⚠️ <strong>Important:</strong> Only unlock PDFs you own or have permission to modify. Respect copyright and intellectual property rights.
+            </div>
+            
+            <div class="password-input">
+                <label for="pdfPassword">PDF Password (if required to open)</label>
+                <input type="password" id="pdfPassword" placeholder="Enter password if PDF is encrypted">
+            </div>
+            
+            <div class="checkbox-group">
+                <label class="checkbox-item">
+                    <input type="checkbox" id="removePrint" checked>
+                    <span>Enable Printing</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="removeCopy" checked>
+                    <span>Enable Copying Text</span>
+                </label>
+                <label class="checkbox-item">
+                    <input type="checkbox" id="removeEdit" checked>
+                    <span>Enable Editing</span>
+                </label>
+            </div>
+            
+            <button class="btn-primary" id="unlockBtn">🔓 Unlock PDF</button>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ About PDF Unlocking</h3>
+            <ul>
+                <li>Removes password protection from PDF files</li>
+                <li>Enables printing, copying, and editing restrictions</li>
+                <li>Works with owner passwords (permissions)</li>
+                <li>User password required if PDF is encrypted</li>
+                <li>All processing happens in your browser - files never leave your device</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="spinner"></div>
+        <div class="processing-text">Unlocking PDF...</div>
+        <div class="ad-slot">📢 Advertisement Space - Contact JIBAN70</div>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="success-icon">✓</div>
+            <h3>PDF Unlocked!</h3>
+            <div class="modal-ad">📢 SPONSOR JIBAN70 - Professional PDF Tools</div>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Restrictions have been removed</p>
+            <button class="btn-primary" id="downloadBtn">⬇ Download Unlocked PDF</button>
+        </div>
+    </div>
+
+    <div class="header-ad" style="margin-top: 40px;">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Transform Your Digital Presence Today</div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const fileInfo = document.getElementById('fileInfo');
+        const unlockOptions = document.getElementById('unlockOptions');
+        const unlockBtn = document.getElementById('unlockBtn');
+        const processingOverlay = document.getElementById('processingOverlay');
+        const successModal = document.getElementById('successModal');
+        const modalClose = document.getElementById('modalClose');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        let selectedFile = null;
+        let unlockedBytes = null;
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]);
+        });
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length) handleFile(e.target.files[0]); });
+
+        function formatSize(bytes) {
+            if (bytes === 0) return '0 B';
+            const k = 1024;
+            const sizes = ['B', 'KB', 'MB', 'GB'];
+            const i = Math.floor(Math.log(bytes) / Math.log(k));
+            return parseFloat((bytes / Math.pow(k, i)).toFixed(2)) + ' ' + sizes[i];
+        }
+
+        function handleFile(file) {
+            if (file.size > 50 * 1024 * 1024) {
+                alert('File too large. Maximum size is 50MB.');
+                return;
+            }
+            
+            selectedFile = file;
+            document.getElementById('fileName').textContent = file.name;
+            document.getElementById('fileSize').textContent = formatSize(file.size);
+            
+            fileInfo.classList.add('show');
+            unlockOptions.classList.add('show');
+        }
+
+        unlockBtn.addEventListener('click', async () => {
+            if (!selectedFile) return;
+            
+            processingOverlay.classList.add('active');
+            
+            try {
+                const { PDFDocument } = PDFLib;
+                const arrayBuffer = await selectedFile.arrayBuffer();
+                const password = document.getElementById('pdfPassword').value;
+                
+                let pdfDoc;
+                try {
+                    if (password) {
+                        pdfDoc = await PDFDocument.load(arrayBuffer, { password });
+                    } else {
+                        pdfDoc = await PDFDocument.load(arrayBuffer);
+                    }
+                } catch (e) {
+                    processingOverlay.classList.remove('active');
+                    alert('Failed to open PDF. It may be password protected. Please enter the correct password.');
+                    return;
+                }
+                
+                // Save without encryption to remove all restrictions
+                unlockedBytes = await pdfDoc.save({
+                    useObjectStreams: true,
+                    addDefaultPage: false,
+                    preserveExistingEncryption: false
+                });
+                
+                processingOverlay.classList.remove('active');
+                successModal.classList.add('active');
+            } catch (error) {
+                processingOverlay.classList.remove('active');
+                alert('Error unlocking PDF: ' + error.message);
+            }
+        });
+
+        modalClose.addEventListener('click', () => successModal.classList.remove('active'));
+        
+        downloadBtn.addEventListener('click', () => {
+            if (unlockedBytes) {
+                const blob = new Blob([unlockedBytes], { type: 'application/pdf' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = selectedFile.name.replace('.pdf', '_unlocked.pdf');
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,443 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aspect Ratio Calculator | Video & Image Dimensions - Ultimate Utility Nexus</title>
+    <meta name="description" content="Calculate aspect ratios for images, videos, and screens. Find dimensions for any aspect ratio. Free online calculator.">
+    <meta name="keywords" content="aspect ratio calculator, video aspect ratio, image aspect ratio, screen ratio, 16:9, 4:3, 21:9, dimension calculator, resolution calculator">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/aspect-ratio-calc.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%AC%9C%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tool-header p {
+            color: var(--text-secondary);
+        }
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+            margin-bottom: 2rem;
+        }
+        @media (max-width: 768px) {
+            .calculator-grid { grid-template-columns: 1fr; }
+        }
+        .calc-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .calc-card h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .input-group {
+            margin-bottom: 1rem;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--bg-card);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        .ratio-presets {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 0.5rem;
+            margin-bottom: 1rem;
+        }
+        .ratio-preset {
+            padding: 0.5rem;
+            background: var(--bg-card);
+            border: 1px solid transparent;
+            border-radius: 6px;
+            cursor: pointer;
+            text-align: center;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .ratio-preset:hover, .ratio-preset.active {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+        }
+        .result-box {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-top: 1rem;
+            text-align: center;
+        }
+        .result-box .value {
+            font-size: 1.5rem;
+            color: var(--accent);
+            font-weight: bold;
+        }
+        .result-box .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .visual-preview {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 2rem;
+            margin-top: 1rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            min-height: 150px;
+        }
+        .preview-box {
+            background: var(--accent);
+            border-radius: 4px;
+            transition: all 0.3s;
+        }
+        .common-ratios {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            margin-top: 2rem;
+        }
+        .common-ratios h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .ratio-table {
+            width: 100%;
+            border-collapse: collapse;
+        }
+        .ratio-table th, .ratio-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-card);
+        }
+        .ratio-table th {
+            color: var(--text-secondary);
+            font-weight: normal;
+        }
+        .footer-ad {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+        .info-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) {
+            .tool-header h1 { font-size: 1.8rem; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <a href="index.html#image-tools" class="back-link">← Back to Tools</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>⬜ Aspect Ratio Calculator</h1>
+            <p>Calculate aspect ratios and dimensions for images, videos, and screens.</p>
+        </div>
+
+        <div class="calculator-grid">
+            <div class="calc-card">
+                <h3>Find Aspect Ratio</h3>
+                <div class="input-group">
+                    <label>Width (px)</label>
+                    <input type="number" id="width1" placeholder="e.g., 1920">
+                </div>
+                <div class="input-group">
+                    <label>Height (px)</label>
+                    <input type="number" id="height1" placeholder="e.g., 1080">
+                </div>
+                <div class="result-box">
+                    <div class="value" id="ratioResult">-</div>
+                    <div class="label">Aspect Ratio</div>
+                </div>
+            </div>
+
+            <div class="calc-card">
+                <h3>Find Dimensions</h3>
+                <div class="ratio-presets">
+                    <div class="ratio-preset" data-w="16" data-h="9">16:9</div>
+                    <div class="ratio-preset" data-w="4" data-h="3">4:3</div>
+                    <div class="ratio-preset" data-w="1" data-h="1">1:1</div>
+                    <div class="ratio-preset" data-w="21" data-h="9">21:9</div>
+                    <div class="ratio-preset" data-w="9" data-h="16">9:16</div>
+                    <div class="ratio-preset" data-w="3" data-h="2">3:2</div>
+                </div>
+                <div class="input-group">
+                    <label>Aspect Ratio Width</label>
+                    <input type="number" id="ratioW" placeholder="e.g., 16">
+                </div>
+                <div class="input-group">
+                    <label>Aspect Ratio Height</label>
+                    <input type="number" id="ratioH" placeholder="e.g., 9">
+                </div>
+                <div class="input-group">
+                    <label>Known Dimension</label>
+                    <input type="number" id="knownDim" placeholder="e.g., 1920">
+                </div>
+                <div class="input-group">
+                    <label>Dimension Type</label>
+                    <select id="dimType">
+                        <option value="width">Width</option>
+                        <option value="height">Height</option>
+                    </select>
+                </div>
+                <div class="result-box">
+                    <div class="value" id="dimResult">-</div>
+                    <div class="label">Calculated Dimension</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="visual-preview">
+            <div class="preview-box" id="previewBox" style="width: 160px; height: 90px;"></div>
+        </div>
+
+        <div class="common-ratios">
+            <h3>Common Aspect Ratios</h3>
+            <table class="ratio-table">
+                <thead>
+                    <tr>
+                        <th>Ratio</th>
+                        <th>Use Case</th>
+                        <th>Common Resolutions</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    <tr>
+                        <td>16:9</td>
+                        <td>HD Video, Monitors</td>
+                        <td>1920x1080, 1280x720, 3840x2160</td>
+                    </tr>
+                    <tr>
+                        <td>4:3</td>
+                        <td>Standard Video, Photos</td>
+                        <td>1024x768, 1600x1200</td>
+                    </tr>
+                    <tr>
+                        <td>21:9</td>
+                        <td>Ultrawide Monitors</td>
+                        <td>2560x1080, 3440x1440</td>
+                    </tr>
+                    <tr>
+                        <td>9:16</td>
+                        <td>Mobile/Stories</td>
+                        <td>1080x1920, 720x1280</td>
+                    </tr>
+                    <tr>
+                        <td>1:1</td>
+                        <td>Social Media</td>
+                        <td>1080x1080, 512x512</td>
+                    </tr>
+                </tbody>
+            </table>
+        </div>
+
+        <div class="info-section">
+            <h2>About Aspect Ratio</h2>
+            <p>Aspect ratio is the ratio of width to height of an image or screen. It's expressed as two numbers separated by a colon (e.g., 16:9).</p>
+            <p><strong>Common Uses:</strong></p>
+            <p>• Video production - ensuring consistent frame dimensions<br>
+            • Image editing - maintaining proportions when resizing<br>
+            • Web design - responsive layouts and media queries<br>
+            • Gaming - field of view and resolution settings</p>
+        </div>
+    </div>
+
+    <div class="footer-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <script>
+        const width1 = document.getElementById('width1');
+        const height1 = document.getElementById('height1');
+        const ratioResult = document.getElementById('ratioResult');
+        const ratioW = document.getElementById('ratioW');
+        const ratioH = document.getElementById('ratioH');
+        const knownDim = document.getElementById('knownDim');
+        const dimType = document.getElementById('dimType');
+        const dimResult = document.getElementById('dimResult');
+        const previewBox = document.getElementById('previewBox');
+        const ratioPresets = document.querySelectorAll('.ratio-preset');
+
+        function gcd(a, b) {
+            return b === 0 ? a : gcd(b, a % b);
+        }
+
+        function calculateRatio() {
+            const w = parseInt(width1.value);
+            const h = parseInt(height1.value);
+            
+            if (w && h) {
+                const divisor = gcd(w, h);
+                const rw = w / divisor;
+                const rh = h / divisor;
+                ratioResult.textContent = `${rw}:${rh}`;
+                updatePreview(rw, rh);
+            }
+        }
+
+        function calculateDimension() {
+            const rw = parseFloat(ratioW.value);
+            const rh = parseFloat(ratioH.value);
+            const dim = parseFloat(knownDim.value);
+            
+            if (rw && rh && dim) {
+                let result;
+                if (dimType.value === 'width') {
+                    result = Math.round(dim * (rh / rw));
+                    dimResult.textContent = `Height: ${result}px`;
+                } else {
+                    result = Math.round(dim * (rw / rh));
+                    dimResult.textContent = `Width: ${result}px`;
+                }
+                updatePreview(rw, rh);
+            }
+        }
+
+        function updatePreview(rw, rh) {
+            const maxSize = 160;
+            let w, h;
+            
+            if (rw >= rh) {
+                w = maxSize;
+                h = (rh / rw) * maxSize;
+            } else {
+                h = maxSize;
+                w = (rw / rh) * maxSize;
+            }
+            
+            previewBox.style.width = w + 'px';
+            previewBox.style.height = h + 'px';
+        }
+
+        width1.addEventListener('input', calculateRatio);
+        height1.addEventListener('input', calculateRatio);
+        ratioW.addEventListener('input', calculateDimension);
+        ratioH.addEventListener('input', calculateDimension);
+        knownDim.addEventListener('input', calculateDimension);
+        dimType.addEventListener('change', calculateDimension);
+
+        ratioPresets.forEach(preset => {
+            preset.addEventListener('click', () => {
+                ratioPresets.forEach(p => p.classList.remove('active'));
+                preset.classList.add('active');
+                ratioW.value = preset.dataset.w;
+                ratioH.value = preset.dataset.h;
+                calculateDimension();
+            });
+        });
+    </script>
+</body>
+</html>

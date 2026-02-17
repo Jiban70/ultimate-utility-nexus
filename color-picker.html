@@ -1,0 +1,496 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Color Picker | Extract Colors from Images - Ultimate Utility Nexus</title>
+    <meta name="description" content="Pick colors from images and get HEX, RGB, HSL values. Online color picker with eyedropper tool. 100% client-side processing.">
+    <meta name="keywords" content="color picker, eyedropper, color extractor, hex color, rgb color, hsl color, image color picker, color palette, color from image">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/color-picker.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8E%A8%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tool-header p {
+            color: var(--text-secondary);
+        }
+        .upload-area {
+            border: 3px dashed var(--bg-card);
+            border-radius: 16px;
+            padding: 3rem;
+            text-align: center;
+            background: var(--bg-secondary);
+            transition: all 0.3s;
+            cursor: pointer;
+            margin-bottom: 2rem;
+        }
+        .upload-area:hover, .upload-area.dragover {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.05);
+        }
+        .upload-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .upload-text { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .upload-hint { color: var(--text-secondary); font-size: 0.9rem; }
+        #fileInput { display: none; }
+        .workspace {
+            display: none;
+            gap: 2rem;
+            margin-top: 2rem;
+        }
+        .workspace.active {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+        }
+        @media (max-width: 768px) {
+            .workspace.active { grid-template-columns: 1fr; }
+        }
+        .canvas-container {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1rem;
+            position: relative;
+            overflow: auto;
+            max-height: 500px;
+        }
+        #imageCanvas {
+            max-width: 100%;
+            cursor: crosshair;
+            display: block;
+        }
+        .color-panel {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .color-display {
+            width: 100%;
+            height: 100px;
+            border-radius: 8px;
+            margin-bottom: 1rem;
+            border: 2px solid var(--bg-card);
+        }
+        .color-values {
+            display: flex;
+            flex-direction: column;
+            gap: 0.75rem;
+        }
+        .color-value {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .color-value label {
+            min-width: 60px;
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+        }
+        .color-value input {
+            flex: 1;
+            padding: 0.5rem;
+            border: 1px solid var(--bg-card);
+            border-radius: 6px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: monospace;
+        }
+        .color-value button {
+            padding: 0.5rem 0.75rem;
+            background: var(--bg-card);
+            border: none;
+            border-radius: 6px;
+            color: var(--accent);
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .color-value button:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        .saved-colors {
+            margin-top: 1.5rem;
+        }
+        .saved-colors h4 {
+            color: var(--accent);
+            margin-bottom: 0.75rem;
+        }
+        .color-palette {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .palette-color {
+            width: 40px;
+            height: 40px;
+            border-radius: 6px;
+            cursor: pointer;
+            border: 2px solid transparent;
+            position: relative;
+        }
+        .palette-color:hover {
+            border-color: var(--accent);
+        }
+        .palette-color .remove {
+            position: absolute;
+            top: -5px;
+            right: -5px;
+            width: 16px;
+            height: 16px;
+            background: var(--danger);
+            color: white;
+            border-radius: 50%;
+            font-size: 10px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            opacity: 0;
+            transition: opacity 0.2s;
+        }
+        .palette-color:hover .remove {
+            opacity: 1;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 0.75rem;
+            background: var(--accent);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 6px;
+            font-weight: bold;
+            cursor: pointer;
+            margin-top: 1rem;
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+        .footer-ad {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+        .info-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) {
+            .tool-header h1 { font-size: 1.8rem; }
+            .upload-area { padding: 2rem 1rem; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <a href="index.html#image-tools" class="back-link">← Back to Tools</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>🎨 Color Picker</h1>
+            <p>Pick colors from images and get HEX, RGB, HSL values. Click anywhere on the image to extract colors.</p>
+        </div>
+
+        <div class="upload-area" id="uploadArea">
+            <div class="upload-icon">📁</div>
+            <div class="upload-text">Drop an image here or click to browse</div>
+            <div class="upload-hint">Supports: JPG, PNG, WEBP, GIF</div>
+            <input type="file" id="fileInput" accept="image/*">
+        </div>
+
+        <div class="workspace" id="workspace">
+            <div class="canvas-container">
+                <canvas id="imageCanvas"></canvas>
+            </div>
+            <div class="color-panel">
+                <div class="color-display" id="colorDisplay"></div>
+                <div class="color-values">
+                    <div class="color-value">
+                        <label>HEX</label>
+                        <input type="text" id="hexValue" readonly>
+                        <button onclick="copyValue('hexValue')">Copy</button>
+                    </div>
+                    <div class="color-value">
+                        <label>RGB</label>
+                        <input type="text" id="rgbValue" readonly>
+                        <button onclick="copyValue('rgbValue')">Copy</button>
+                    </div>
+                    <div class="color-value">
+                        <label>HSL</label>
+                        <input type="text" id="hslValue" readonly>
+                        <button onclick="copyValue('hslValue')">Copy</button>
+                    </div>
+                </div>
+                <button class="btn-primary" id="saveColorBtn">Save Color</button>
+                <div class="saved-colors">
+                    <h4>Saved Colors</h4>
+                    <div class="color-palette" id="colorPalette"></div>
+                </div>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h2>About Color Picker</h2>
+            <p>Extract colors from any image with precision. Perfect for designers, developers, and anyone who needs to match colors from existing images.</p>
+            <p><strong>Features:</strong></p>
+            <p>• Click anywhere on the image to pick colors<br>
+            • Get HEX, RGB, and HSL values instantly<br>
+            • Save colors to your palette<br>
+            • Copy values with one click<br>
+            • 100% client-side processing</p>
+        </div>
+    </div>
+
+    <div class="footer-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const workspace = document.getElementById('workspace');
+        const canvas = document.getElementById('imageCanvas');
+        const ctx = canvas.getContext('2d');
+        const colorDisplay = document.getElementById('colorDisplay');
+        const hexValue = document.getElementById('hexValue');
+        const rgbValue = document.getElementById('rgbValue');
+        const hslValue = document.getElementById('hslValue');
+        const saveColorBtn = document.getElementById('saveColorBtn');
+        const colorPalette = document.getElementById('colorPalette');
+
+        let savedColors = [];
+        let currentColor = null;
+
+        uploadArea.addEventListener('click', () => fileInput.click());
+        
+        uploadArea.addEventListener('dragover', (e) => {
+            e.preventDefault();
+            uploadArea.classList.add('dragover');
+        });
+
+        uploadArea.addEventListener('dragleave', () => {
+            uploadArea.classList.remove('dragover');
+        });
+
+        uploadArea.addEventListener('drop', (e) => {
+            e.preventDefault();
+            uploadArea.classList.remove('dragover');
+            if (e.dataTransfer.files.length > 0) {
+                loadImage(e.dataTransfer.files[0]);
+            }
+        });
+
+        fileInput.addEventListener('change', (e) => {
+            if (e.target.files.length > 0) {
+                loadImage(e.target.files[0]);
+            }
+        });
+
+        function loadImage(file) {
+            if (!file.type.startsWith('image/')) {
+                alert('Please select an image file.');
+                return;
+            }
+
+            const img = new Image();
+            const url = URL.createObjectURL(file);
+            
+            img.onload = () => {
+                canvas.width = img.width;
+                canvas.height = img.height;
+                ctx.drawImage(img, 0, 0);
+                workspace.classList.add('active');
+                uploadArea.style.display = 'none';
+                URL.revokeObjectURL(url);
+            };
+            
+            img.src = url;
+        }
+
+        canvas.addEventListener('click', (e) => {
+            const rect = canvas.getBoundingClientRect();
+            const scaleX = canvas.width / rect.width;
+            const scaleY = canvas.height / rect.height;
+            const x = (e.clientX - rect.left) * scaleX;
+            const y = (e.clientY - rect.top) * scaleY;
+            
+            const pixel = ctx.getImageData(x, y, 1, 1).data;
+            const r = pixel[0];
+            const g = pixel[1];
+            const b = pixel[2];
+            
+            currentColor = { r, g, b };
+            updateColorDisplay(r, g, b);
+        });
+
+        function updateColorDisplay(r, g, b) {
+            const hex = rgbToHex(r, g, b);
+            const hsl = rgbToHsl(r, g, b);
+            
+            colorDisplay.style.backgroundColor = `rgb(${r}, ${g}, ${b})`;
+            hexValue.value = hex;
+            rgbValue.value = `rgb(${r}, ${g}, ${b})`;
+            hslValue.value = `hsl(${hsl.h}, ${hsl.s}%, ${hsl.l}%)`;
+        }
+
+        function rgbToHex(r, g, b) {
+            return '#' + [r, g, b].map(x => x.toString(16).padStart(2, '0')).join('').toUpperCase();
+        }
+
+        function rgbToHsl(r, g, b) {
+            r /= 255; g /= 255; b /= 255;
+            const max = Math.max(r, g, b);
+            const min = Math.min(r, g, b);
+            let h, s, l = (max + min) / 2;
+
+            if (max === min) {
+                h = s = 0;
+            } else {
+                const d = max - min;
+                s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+                switch (max) {
+                    case r: h = ((g - b) / d + (g < b ? 6 : 0)) / 6; break;
+                    case g: h = ((b - r) / d + 2) / 6; break;
+                    case b: h = ((r - g) / d + 4) / 6; break;
+                }
+            }
+            return { h: Math.round(h * 360), s: Math.round(s * 100), l: Math.round(l * 100) };
+        }
+
+        saveColorBtn.addEventListener('click', () => {
+            if (!currentColor) return;
+            
+            const hex = rgbToHex(currentColor.r, currentColor.g, currentColor.b);
+            if (!savedColors.includes(hex)) {
+                savedColors.push(hex);
+                renderPalette();
+            }
+        });
+
+        function renderPalette() {
+            colorPalette.innerHTML = '';
+            savedColors.forEach((color, index) => {
+                const div = document.createElement('div');
+                div.className = 'palette-color';
+                div.style.backgroundColor = color;
+                div.innerHTML = `<span class="remove" onclick="removeColor(${index})">×</span>`;
+                div.onclick = (e) => {
+                    if (e.target.className !== 'remove') {
+                        navigator.clipboard.writeText(color);
+                        alert('Copied: ' + color);
+                    }
+                };
+                colorPalette.appendChild(div);
+            });
+        }
+
+        function removeColor(index) {
+            savedColors.splice(index, 1);
+            renderPalette();
+        }
+
+        function copyValue(id) {
+            const input = document.getElementById(id);
+            input.select();
+            document.execCommand('copy');
+            alert('Copied: ' + input.value);
+        }
+    </script>
+</body>
+</html>

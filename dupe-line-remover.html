@@ -1,0 +1,117 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Duplicate Line Remover | Remove Duplicate Lines - Ultimate Utility Nexus</title>
+    <meta name="description" content="Remove duplicate lines from text. Clean up your data by removing repeated lines. Free online duplicate remover.">
+    <meta name="keywords" content="duplicate line remover, remove duplicates, deduplicate, unique lines, text cleaner, duplicate remover">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/dupe-line-remover.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%97%91%EF%B8%8F%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #334155; --text-primary: #f8fafc; --text-secondary: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+        .header-ad { width: 100%; background: var(--bg-secondary); border-bottom: 2px dashed var(--accent); padding: 15px; text-align: center; }
+        .ad-banner { max-width: 728px; height: 90px; margin: 0 auto; border: 2px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 14px; background: rgba(56, 189, 248, 0.05); }
+        nav { background: var(--bg-secondary); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .back-link { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 1000px; margin: 0 auto; padding: 2rem; }
+        .tool-header { text-align: center; margin-bottom: 2rem; }
+        .tool-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .controls { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: var(--accent); color: var(--bg-primary); }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary { background: var(--bg-card); color: var(--text-primary); }
+        .options { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+        .option { display: flex; align-items: center; gap: 0.5rem; }
+        .option input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+        .editor-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        @media (max-width: 768px) { .editor-container { grid-template-columns: 1fr; } }
+        .editor-panel { background: var(--bg-secondary); border-radius: 12px; overflow: hidden; }
+        .editor-header { background: var(--bg-card); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .editor-header h3 { font-size: 0.9rem; color: var(--text-secondary); }
+        .editor-actions { display: flex; gap: 0.5rem; }
+        .editor-actions button { background: var(--bg-primary); border: none; color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .editor-actions button:hover { background: var(--accent); color: var(--bg-primary); }
+        textarea { width: 100%; min-height: 300px; padding: 1rem; border: none; background: var(--bg-primary); color: var(--text-primary); font-family: 'Consolas', monospace; font-size: 14px; resize: vertical; outline: none; }
+        .stats { background: var(--bg-secondary); border-radius: 8px; padding: 1rem; text-align: center; margin-bottom: 1rem; }
+        .stats-grid { display: flex; justify-content: center; gap: 2rem; flex-wrap: wrap; }
+        .stat-item { text-align: center; }
+        .stat-item .value { font-size: 1.5rem; font-weight: bold; color: var(--accent); }
+        .stat-item .label { color: var(--text-secondary); font-size: 0.9rem; }
+        .footer-ad { width: 100%; padding: 2rem; background: var(--bg-secondary); margin-top: 3rem; }
+        .info-section { margin-top: 3rem; padding: 2rem; background: var(--bg-secondary); border-radius: 12px; }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) { .tool-header h1 { font-size: 1.8rem; } .ad-banner { height: 50px; font-size: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <nav><a href="index.html" class="logo"><span>🛠️</span> Ultimate Utility Nexus</a><a href="index.html#text-tools" class="back-link">← Back to Tools</a></nav>
+    <div class="container">
+        <div class="tool-header"><h1>🗑️ Duplicate Line Remover</h1><p>Remove duplicate lines from your text instantly.</p></div>
+        <div class="controls">
+            <button class="btn btn-primary" id="removeBtn">Remove Duplicates</button>
+            <button class="btn btn-secondary" id="sortBtn">Sort & Remove</button>
+            <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+        <div class="options">
+            <label class="option"><input type="checkbox" id="caseSensitive"><span>Case sensitive</span></label>
+            <label class="option"><input type="checkbox" id="trimSpaces" checked><span>Trim spaces</span></label>
+            <label class="option"><input type="checkbox" id="keepFirst" checked><span>Keep first occurrence</span></label>
+        </div>
+        <div class="stats" id="stats" style="display: none;"><div class="stats-grid"><div class="stat-item"><div class="value" id="inputLines">0</div><div class="label">Input Lines</div></div><div class="stat-item"><div class="value" id="outputLines">0</div><div class="label">Output Lines</div></div><div class="stat-item"><div class="value" id="removedLines">0</div><div class="label">Removed</div></div></div></div>
+        <div class="editor-container">
+            <div class="editor-panel"><div class="editor-header"><h3>Input Text</h3><div class="editor-actions"><button onclick="pasteInput()">Paste</button></div></div><textarea id="inputText" placeholder="Paste your text here..."></textarea></div>
+            <div class="editor-panel"><div class="editor-header"><h3>Result (Unique Lines)</h3><div class="editor-actions"><button onclick="copyOutput()">Copy</button><button onclick="downloadOutput()">Download</button></div></div><textarea id="outputText" readonly placeholder="Result will appear here..."></textarea></div>
+        </div>
+        <div class="info-section"><h2>About Duplicate Line Remover</h2><p>Remove duplicate lines from your text data quickly and easily.</p><p><strong>Features:</strong></p><p>• Remove duplicate lines<br>• Case sensitive/insensitive options<br>• Trim whitespace<br>• Sort and remove duplicates<br>• 100% client-side processing</p></div>
+    </div>
+    <div class="footer-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <script>
+        const inputText = document.getElementById('inputText');
+        const outputText = document.getElementById('outputText');
+        const removeBtn = document.getElementById('removeBtn');
+        const sortBtn = document.getElementById('sortBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        const caseSensitive = document.getElementById('caseSensitive');
+        const trimSpaces = document.getElementById('trimSpaces');
+        const stats = document.getElementById('stats');
+        const inputLines = document.getElementById('inputLines');
+        const outputLines = document.getElementById('outputLines');
+        const removedLines = document.getElementById('removedLines');
+        removeBtn.addEventListener('click', () => processLines(false));
+        sortBtn.addEventListener('click', () => processLines(true));
+        clearBtn.addEventListener('click', () => { inputText.value = ''; outputText.value = ''; stats.style.display = 'none'; });
+        function processLines(sort) {
+            const text = inputText.value;
+            if (!text.trim()) return;
+            const lines = text.split('\n');
+            const seen = new Set();
+            const result = [];
+            lines.forEach(line => {
+                let key = trimSpaces.checked ? line.trim() : line;
+                if (!caseSensitive.checked) key = key.toLowerCase();
+                if (!seen.has(key)) { seen.add(key); result.push(line); }
+            });
+            if (sort) result.sort((a, b) => { let x = trimSpaces.checked ? a.trim() : a; let y = trimSpaces.checked ? b.trim() : b; if (!caseSensitive.checked) { x = x.toLowerCase(); y = y.toLowerCase(); } return x.localeCompare(y); });
+            outputText.value = result.join('\n');
+            inputLines.textContent = lines.length;
+            outputLines.textContent = result.length;
+            removedLines.textContent = lines.length - result.length;
+            stats.style.display = 'block';
+        }
+        async function pasteInput() { try { inputText.value = await navigator.clipboard.readText(); } catch (err) { alert('Failed to read clipboard'); } }
+        function copyOutput() { navigator.clipboard.writeText(outputText.value); alert('Copied!'); }
+        function downloadOutput() { const blob = new Blob([outputText.value], { type: 'text/plain' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'unique-lines.txt'; a.click(); URL.revokeObjectURL(url); }
+    </script>
+</body>
+</html>

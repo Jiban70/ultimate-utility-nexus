@@ -1,0 +1,454 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Loan Calculator | Mortgage & Interest Calculator - Ultimate Utility Nexus</title>
+    <meta name="description" content="Calculate loan payments, interest, and amortization schedule. Free online loan calculator for mortgages, auto loans, and personal loans.">
+    <meta name="keywords" content="loan calculator, mortgage calculator, interest calculator, payment calculator, amortization schedule, loan payment">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/loan-calculator.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%92%B0%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .container {
+            max-width: 900px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tool-header p {
+            color: var(--text-secondary);
+        }
+        .calculator-grid {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 2rem;
+        }
+        @media (max-width: 768px) {
+            .calculator-grid { grid-template-columns: 1fr; }
+        }
+        .input-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .input-group {
+            margin-bottom: 1.5rem;
+        }
+        .input-group:last-child {
+            margin-bottom: 0;
+        }
+        .input-group label {
+            display: block;
+            margin-bottom: 0.5rem;
+            color: var(--text-secondary);
+        }
+        .input-group input, .input-group select {
+            width: 100%;
+            padding: 0.75rem;
+            border: 1px solid var(--bg-card);
+            border-radius: 8px;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-size: 1rem;
+        }
+        .input-hint {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+            margin-top: 0.25rem;
+        }
+        .results-section {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+        }
+        .result-card {
+            background: var(--bg-primary);
+            border-radius: 8px;
+            padding: 1rem;
+            margin-bottom: 1rem;
+            text-align: center;
+        }
+        .result-card:last-child {
+            margin-bottom: 0;
+        }
+        .result-card .label {
+            color: var(--text-secondary);
+            font-size: 0.9rem;
+            margin-bottom: 0.25rem;
+        }
+        .result-card .value {
+            font-size: 1.8rem;
+            font-weight: bold;
+            color: var(--accent);
+        }
+        .result-card.highlight {
+            background: linear-gradient(135deg, rgba(56, 189, 248, 0.2) 0%, rgba(56, 189, 248, 0.1) 100%);
+            border: 1px solid var(--accent);
+        }
+        .result-card.highlight .value {
+            font-size: 2.5rem;
+        }
+        .btn-primary {
+            width: 100%;
+            padding: 1rem 2rem;
+            background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%);
+            color: var(--bg-primary);
+            border: none;
+            border-radius: 8px;
+            font-size: 1.1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4);
+        }
+        .loan-types {
+            display: flex;
+            gap: 0.5rem;
+            margin-bottom: 1.5rem;
+            flex-wrap: wrap;
+        }
+        .loan-type {
+            padding: 0.5rem 1rem;
+            background: var(--bg-card);
+            border: 1px solid transparent;
+            border-radius: 20px;
+            cursor: pointer;
+            font-size: 0.9rem;
+            transition: all 0.3s;
+        }
+        .loan-type:hover, .loan-type.active {
+            border-color: var(--accent);
+            background: rgba(56, 189, 248, 0.1);
+        }
+        .amortization-section {
+            margin-top: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            display: none;
+        }
+        .amortization-section.active {
+            display: block;
+        }
+        .amortization-section h3 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .amortization-table {
+            width: 100%;
+            border-collapse: collapse;
+            font-size: 0.9rem;
+        }
+        .amortization-table th, .amortization-table td {
+            padding: 0.75rem;
+            text-align: left;
+            border-bottom: 1px solid var(--bg-card);
+        }
+        .amortization-table th {
+            color: var(--text-secondary);
+            font-weight: normal;
+        }
+        .amortization-table tr:hover {
+            background: var(--bg-card);
+        }
+        .footer-ad {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+        .info-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) {
+            .tool-header h1 { font-size: 1.8rem; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <a href="index.html#text-tools" class="back-link">← Back to Tools</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>💰 Loan Calculator</h1>
+            <p>Calculate loan payments, interest, and amortization schedule.</p>
+        </div>
+
+        <div class="loan-types">
+            <div class="loan-type active" data-loan="custom">Custom</div>
+            <div class="loan-type" data-loan="mortgage">Mortgage</div>
+            <div class="loan-type" data-loan="auto">Auto Loan</div>
+            <div class="loan-type" data-loan="personal">Personal</div>
+        </div>
+
+        <div class="calculator-grid">
+            <div class="input-section">
+                <div class="input-group">
+                    <label>Loan Amount</label>
+                    <input type="number" id="loanAmount" placeholder="e.g., 300000" value="300000">
+                    <div class="input-hint">Total amount you want to borrow</div>
+                </div>
+                <div class="input-group">
+                    <label>Interest Rate (% per year)</label>
+                    <input type="number" id="interestRate" placeholder="e.g., 5.5" value="5.5" step="0.01">
+                    <div class="input-hint">Annual interest rate</div>
+                </div>
+                <div class="input-group">
+                    <label>Loan Term (years)</label>
+                    <input type="number" id="loanTerm" placeholder="e.g., 30" value="30">
+                    <div class="input-hint">Number of years to repay</div>
+                </div>
+                <button class="btn-primary" id="calculateBtn">Calculate</button>
+            </div>
+
+            <div class="results-section">
+                <div class="result-card highlight">
+                    <div class="label">Monthly Payment</div>
+                    <div class="value" id="monthlyPayment">$0.00</div>
+                </div>
+                <div class="result-card">
+                    <div class="label">Total Payment</div>
+                    <div class="value" id="totalPayment">$0.00</div>
+                </div>
+                <div class="result-card">
+                    <div class="label">Total Interest</div>
+                    <div class="value" id="totalInterest">$0.00</div>
+                </div>
+            </div>
+        </div>
+
+        <div class="amortization-section" id="amortizationSection">
+            <h3>Amortization Schedule (First 12 Months)</h3>
+            <table class="amortization-table">
+                <thead>
+                    <tr>
+                        <th>Month</th>
+                        <th>Payment</th>
+                        <th>Principal</th>
+                        <th>Interest</th>
+                        <th>Balance</th>
+                    </tr>
+                </thead>
+                <tbody id="amortizationBody"></tbody>
+            </table>
+        </div>
+
+        <div class="info-section">
+            <h2>About Loan Calculator</h2>
+            <p>Calculate your loan payments and see how much interest you'll pay over the life of the loan.</p>
+            <p><strong>How it works:</strong></p>
+            <p>• Enter your loan amount, interest rate, and term<br>
+            • Get your monthly payment amount<br>
+            • See total interest and payment breakdown<br>
+            • View amortization schedule<br>
+            • All calculations are done locally in your browser</p>
+        </div>
+    </div>
+
+    <div class="footer-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <script>
+        const loanAmount = document.getElementById('loanAmount');
+        const interestRate = document.getElementById('interestRate');
+        const loanTerm = document.getElementById('loanTerm');
+        const calculateBtn = document.getElementById('calculateBtn');
+        const monthlyPayment = document.getElementById('monthlyPayment');
+        const totalPayment = document.getElementById('totalPayment');
+        const totalInterest = document.getElementById('totalInterest');
+        const amortizationSection = document.getElementById('amortizationSection');
+        const amortizationBody = document.getElementById('amortizationBody');
+        const loanTypes = document.querySelectorAll('.loan-type');
+
+        const loanPresets = {
+            mortgage: { amount: 300000, rate: 5.5, term: 30 },
+            auto: { amount: 25000, rate: 4.5, term: 5 },
+            personal: { amount: 10000, rate: 8.0, term: 3 }
+        };
+
+        loanTypes.forEach(type => {
+            type.addEventListener('click', () => {
+                loanTypes.forEach(t => t.classList.remove('active'));
+                type.classList.add('active');
+                
+                const preset = loanPresets[type.dataset.loan];
+                if (preset) {
+                    loanAmount.value = preset.amount;
+                    interestRate.value = preset.rate;
+                    loanTerm.value = preset.term;
+                }
+            });
+        });
+
+        calculateBtn.addEventListener('click', calculateLoan);
+
+        function calculateLoan() {
+            const principal = parseFloat(loanAmount.value);
+            const annualRate = parseFloat(interestRate.value);
+            const years = parseFloat(loanTerm.value);
+
+            if (!principal || !annualRate || !years) {
+                alert('Please fill in all fields');
+                return;
+            }
+
+            const monthlyRate = annualRate / 100 / 12;
+            const numPayments = years * 12;
+
+            // Calculate monthly payment using the standard loan formula
+            const monthlyPaymentAmount = principal * 
+                (monthlyRate * Math.pow(1 + monthlyRate, numPayments)) / 
+                (Math.pow(1 + monthlyRate, numPayments) - 1);
+
+            const totalPaymentAmount = monthlyPaymentAmount * numPayments;
+            const totalInterestAmount = totalPaymentAmount - principal;
+
+            // Format currency
+            const formatter = new Intl.NumberFormat('en-US', {
+                style: 'currency',
+                currency: 'USD'
+            });
+
+            monthlyPayment.textContent = formatter.format(monthlyPaymentAmount);
+            totalPayment.textContent = formatter.format(totalPaymentAmount);
+            totalInterest.textContent = formatter.format(totalInterestAmount);
+
+            // Generate amortization schedule
+            generateAmortizationSchedule(principal, monthlyRate, numPayments, monthlyPaymentAmount);
+        }
+
+        function generateAmortizationSchedule(principal, monthlyRate, numPayments, monthlyPayment) {
+            let balance = principal;
+            let html = '';
+
+            for (let month = 1; month <= Math.min(numPayments, 12); month++) {
+                const interestPayment = balance * monthlyRate;
+                const principalPayment = monthlyPayment - interestPayment;
+                balance -= principalPayment;
+
+                const formatter = new Intl.NumberFormat('en-US', {
+                    style: 'currency',
+                    currency: 'USD'
+                });
+
+                html += `
+                    <tr>
+                        <td>${month}</td>
+                        <td>${formatter.format(monthlyPayment)}</td>
+                        <td>${formatter.format(principalPayment)}</td>
+                        <td>${formatter.format(interestPayment)}</td>
+                        <td>${formatter.format(Math.max(0, balance))}</td>
+                    </tr>
+                `;
+            }
+
+            amortizationBody.innerHTML = html;
+            amortizationSection.classList.add('active');
+        }
+
+        // Calculate on page load
+        calculateLoan();
+    </script>
+</body>
+</html>

@@ -1,0 +1,161 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Cron Visualizer | Understand Cron Expressions - Ultimate Utility Nexus</title>
+    <meta name="description" content="Understand and validate cron expressions. Visualize when your cron jobs will run. Free online cron expression parser.">
+    <meta name="keywords" content="cron visualizer, cron expression, cron parser, cron schedule, crontab, cron job scheduler">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/cron-visualizer.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%E2%8F%B0%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #334155; --text-primary: #f8fafc; --text-secondary: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+        .header-ad { width: 100%; background: var(--bg-secondary); border-bottom: 2px dashed var(--accent); padding: 15px; text-align: center; }
+        .ad-banner { max-width: 728px; height: 90px; margin: 0 auto; border: 2px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 14px; background: rgba(56, 189, 248, 0.05); }
+        nav { background: var(--bg-secondary); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .back-link { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        .tool-header { text-align: center; margin-bottom: 2rem; }
+        .tool-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .input-section { background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .cron-input { display: flex; gap: 0.5rem; margin-bottom: 1rem; flex-wrap: wrap; }
+        .cron-input input { flex: 1; min-width: 200px; padding: 0.75rem; border: 1px solid var(--bg-card); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 1.2rem; font-family: monospace; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: var(--accent); color: var(--bg-primary); }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary { background: var(--bg-card); color: var(--text-primary); }
+        .presets { display: flex; gap: 0.5rem; flex-wrap: wrap; margin-bottom: 1rem; }
+        .preset { padding: 0.5rem 1rem; background: var(--bg-card); border: 1px solid transparent; border-radius: 20px; cursor: pointer; font-size: 0.9rem; transition: all 0.3s; }
+        .preset:hover, .preset.active { border-color: var(--accent); background: rgba(56, 189, 248, 0.1); }
+        .result-section { background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; display: none; }
+        .result-section.active { display: block; }
+        .result-section h3 { color: var(--accent); margin-bottom: 1rem; }
+        .description { font-size: 1.2rem; margin-bottom: 1rem; padding: 1rem; background: var(--bg-primary); border-radius: 8px; }
+        .next-runs { margin-top: 1rem; }
+        .next-runs h4 { color: var(--text-secondary); margin-bottom: 0.5rem; }
+        .run-list { display: flex; flex-direction: column; gap: 0.5rem; }
+        .run-item { padding: 0.5rem 1rem; background: var(--bg-primary); border-radius: 6px; }
+        .parts-table { width: 100%; border-collapse: collapse; margin-top: 1rem; }
+        .parts-table th, .parts-table td { padding: 0.75rem; text-align: left; border-bottom: 1px solid var(--bg-card); }
+        .parts-table th { color: var(--text-secondary); font-weight: normal; }
+        .footer-ad { width: 100%; padding: 2rem; background: var(--bg-secondary); margin-top: 3rem; }
+        .info-section { margin-top: 3rem; padding: 2rem; background: var(--bg-secondary); border-radius: 12px; }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        .cron-format { display: grid; grid-template-columns: repeat(5, 1fr); gap: 0.5rem; margin: 1rem 0; text-align: center; }
+        .format-item { padding: 0.5rem; background: var(--bg-primary); border-radius: 6px; font-size: 0.85rem; }
+        .format-item .label { color: var(--accent); font-weight: bold; }
+        .format-item .desc { color: var(--text-secondary); font-size: 0.75rem; }
+        @media (max-width: 768px) { .tool-header h1 { font-size: 1.8rem; } .ad-banner { height: 50px; font-size: 12px; } .cron-format { grid-template-columns: repeat(2, 1fr); } }
+    </style>
+</head>
+<body>
+    <div class="header-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <nav><a href="index.html" class="logo"><span>🛠️</span> Ultimate Utility Nexus</a><a href="index.html#dev-tools" class="back-link">← Back to Tools</a></nav>
+    <div class="container">
+        <div class="tool-header"><h1>⏰ Cron Visualizer</h1><p>Understand and validate cron expressions. See when your jobs will run.</p></div>
+        <div class="input-section">
+            <div class="cron-input"><input type="text" id="cronInput" placeholder="* * * * *" value="0 9 * * 1"><button class="btn btn-primary" id="parseBtn">Parse</button></div>
+            <div class="presets">
+                <div class="preset" data-cron="* * * * *">Every minute</div>
+                <div class="preset" data-cron="0 * * * *">Every hour</div>
+                <div class="preset" data-cron="0 0 * * *">Daily at midnight</div>
+                <div class="preset" data-cron="0 9 * * 1">Monday 9am</div>
+                <div class="preset" data-cron="0 0 * * 0">Weekly</div>
+                <div class="preset" data-cron="0 0 1 * *">Monthly</div>
+            </div>
+        </div>
+        <div class="result-section" id="resultSection">
+            <h3>Human Readable</h3>
+            <div class="description" id="description"></div>
+            <h3>Cron Parts</h3>
+            <table class="parts-table"><thead><tr><th>Minute</th><th>Hour</th><th>Day</th><th>Month</th><th>Weekday</th></tr></thead><tbody><tr id="partsRow"></tr></tbody></table>
+            <div class="next-runs"><h4>Next 5 Runs</h4><div class="run-list" id="runList"></div></div>
+        </div>
+        <div class="info-section">
+            <h2>Cron Format</h2>
+            <div class="cron-format">
+                <div class="format-item"><div class="label">Minute</div><div class="desc">0-59</div></div>
+                <div class="format-item"><div class="label">Hour</div><div class="desc">0-23</div></div>
+                <div class="format-item"><div class="label">Day</div><div class="desc">1-31</div></div>
+                <div class="format-item"><div class="label">Month</div><div class="desc">1-12</div></div>
+                <div class="format-item"><div class="label">Weekday</div><div class="desc">0-7 (Sun=0)</div></div>
+            </div>
+            <p><strong>Special Characters:</strong></p><p>• * - Any value<br>• , - Value list separator<br>• - - Range of values<br>• / - Step values</p>
+        </div>
+    </div>
+    <div class="footer-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <script>
+        const cronInput = document.getElementById('cronInput');
+        const parseBtn = document.getElementById('parseBtn');
+        const resultSection = document.getElementById('resultSection');
+        const description = document.getElementById('description');
+        const partsRow = document.getElementById('partsRow');
+        const runList = document.getElementById('runList');
+        const presets = document.querySelectorAll('.preset');
+        presets.forEach(p => { p.addEventListener('click', () => { cronInput.value = p.dataset.cron; parseCron(); }); });
+        parseBtn.addEventListener('click', parseCron);
+        function parseCron() {
+            const cron = cronInput.value.trim();
+            const parts = cron.split(/\s+/);
+            if (parts.length !== 5) { description.textContent = 'Invalid cron expression. Must have 5 parts.'; resultSection.classList.add('active'); return; }
+            const [minute, hour, day, month, weekday] = parts;
+            partsRow.innerHTML = `<td>${minute}</td><td>${hour}</td><td>${day}</td><td>${month}</td><td>${weekday}</td>`;
+            description.textContent = describeCron(parts);
+            runList.innerHTML = getNextRuns(parts);
+            resultSection.classList.add('active');
+        }
+        function describeCron(parts) {
+            const [minute, hour, day, month, weekday] = parts;
+            let desc = [];
+            if (minute === '*' && hour === '*' && day === '*' && month === '*' && weekday === '*') return 'Every minute';
+            if (minute === '0' && hour === '*') desc.push('Every hour');
+            else if (minute === '0' && hour === '0') desc.push('At midnight');
+            else if (minute !== '*' && hour !== '*') desc.push(`At ${hour}:${minute.padStart(2, '0')}`);
+            if (day === '*' && weekday === '*') desc.push('every day');
+            else if (weekday !== '*') { const days = ['Sunday', 'Monday', 'Tuesday', 'Wednesday', 'Thursday', 'Friday', 'Saturday']; if (weekday.includes(',')) desc.push('on ' + weekday.split(',').map(d => days[parseInt(d)]).join(', ')); else desc.push('on ' + days[parseInt(weekday)]); }
+            else if (day !== '*') desc.push('on day ' + day + ' of the month');
+            if (month !== '*') { const months = ['', 'January', 'February', 'March', 'April', 'May', 'June', 'July', 'August', 'September', 'October', 'November', 'December']; desc.push('in ' + (month.includes(',') ? month.split(',').map(m => months[parseInt(m)]).join(', ') : months[parseInt(month)])); }
+            return desc.join(' ');
+        }
+        function getNextRuns(parts) {
+            const [minute, hour, day, month, weekday] = parts;
+            const runs = [];
+            let date = new Date();
+            for (let i = 0; i < 5; i++) {
+                date = findNext(date, parts);
+                if (date) { runs.push(date.toLocaleString()); date = new Date(date.getTime() + 60000); }
+            }
+            return runs.length ? runs.map(r => `<div class="run-item">${r}</div>`).join('') : '<div class="run-item">Could not calculate next runs</div>';
+        }
+        function findNext(date, parts) {
+            const [minute, hour, day, month, weekday] = parts;
+            const next = new Date(date);
+            next.setSeconds(0, 0);
+            for (let i = 0; i < 366 * 24 * 60; i++) {
+                next.setMinutes(next.getMinutes() + 1);
+                if (matches(next, parts)) return next;
+            }
+            return null;
+        }
+        function matches(date, parts) {
+            const [minute, hour, day, month, weekday] = parts;
+            return matchPart(date.getMinutes(), minute) && matchPart(date.getHours(), hour) && matchPart(date.getDate(), day) && matchPart(date.getMonth() + 1, month) && matchPart(date.getDay(), weekday);
+        }
+        function matchPart(value, pattern) {
+            if (pattern === '*') return true;
+            if (pattern.includes(',')) return pattern.split(',').some(p => matchPart(value, p.trim()));
+            if (pattern.includes('/')) { const [start, step] = pattern.split('/'); const startVal = start === '*' ? 0 : parseInt(start); return (value - startVal) % parseInt(step) === 0 && value >= startVal; }
+            if (pattern.includes('-')) { const [min, max] = pattern.split('-').map(Number); return value >= min && value <= max; }
+            return value === parseInt(pattern);
+        }
+    </script>
+</body>
+</html>

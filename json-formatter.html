@@ -1,0 +1,455 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>JSON Formatter | Validate & Beautify JSON - Ultimate Utility Nexus</title>
+    <meta name="description" content="Format, validate, and beautify JSON data online. JSON parser with syntax highlighting and error detection. 100% client-side.">
+    <meta name="keywords" content="json formatter, json validator, json beautifier, json parser, format json, validate json, json pretty print">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/json-formatter.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8B%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .back-link {
+            color: var(--text-secondary);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            transition: color 0.3s;
+        }
+        .back-link:hover { color: var(--accent); }
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+            padding: 2rem;
+        }
+        .tool-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .tool-header h1 {
+            font-size: 2.5rem;
+            margin-bottom: 0.5rem;
+            color: var(--accent);
+        }
+        .tool-header p {
+            color: var(--text-secondary);
+        }
+        .editor-container {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 1rem;
+            margin-bottom: 1rem;
+        }
+        @media (max-width: 768px) {
+            .editor-container { grid-template-columns: 1fr; }
+        }
+        .editor-panel {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            overflow: hidden;
+        }
+        .editor-header {
+            background: var(--bg-card);
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+        .editor-header h3 {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+        }
+        .editor-actions {
+            display: flex;
+            gap: 0.5rem;
+        }
+        .editor-actions button {
+            background: var(--bg-primary);
+            border: none;
+            color: var(--accent);
+            padding: 0.25rem 0.75rem;
+            border-radius: 4px;
+            cursor: pointer;
+            font-size: 0.8rem;
+        }
+        .editor-actions button:hover {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        textarea {
+            width: 100%;
+            height: 400px;
+            padding: 1rem;
+            border: none;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            resize: vertical;
+            outline: none;
+        }
+        .output-panel {
+            background: var(--bg-primary);
+            height: 400px;
+            padding: 1rem;
+            overflow: auto;
+            font-family: 'Consolas', 'Monaco', monospace;
+            font-size: 14px;
+            white-space: pre-wrap;
+        }
+        .json-key { color: #9cdcfe; }
+        .json-string { color: #ce9178; }
+        .json-number { color: #b5cea8; }
+        .json-boolean { color: #569cd6; }
+        .json-null { color: #569cd6; }
+        .controls {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            margin-bottom: 1rem;
+        }
+        .btn {
+            padding: 0.75rem 1.5rem;
+            border: none;
+            border-radius: 8px;
+            font-size: 1rem;
+            font-weight: bold;
+            cursor: pointer;
+            transition: all 0.3s;
+        }
+        .btn-primary {
+            background: var(--accent);
+            color: var(--bg-primary);
+        }
+        .btn-primary:hover {
+            background: var(--accent-hover);
+        }
+        .btn-secondary {
+            background: var(--bg-card);
+            color: var(--text-primary);
+        }
+        .btn-secondary:hover {
+            background: var(--bg-primary);
+        }
+        .status-bar {
+            background: var(--bg-secondary);
+            border-radius: 8px;
+            padding: 0.75rem 1rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+        }
+        .status-valid {
+            color: var(--success);
+        }
+        .status-invalid {
+            color: var(--danger);
+        }
+        .indent-control {
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+        }
+        .indent-control select {
+            background: var(--bg-primary);
+            border: 1px solid var(--bg-card);
+            color: var(--text-primary);
+            padding: 0.25rem 0.5rem;
+            border-radius: 4px;
+        }
+        .footer-ad {
+            width: 100%;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            margin-top: 3rem;
+        }
+        .info-section {
+            margin-top: 3rem;
+            padding: 2rem;
+            background: var(--bg-secondary);
+            border-radius: 12px;
+        }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) {
+            .tool-header h1 { font-size: 1.8rem; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <a href="index.html#dev-tools" class="back-link">← Back to Tools</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>📋 JSON Formatter</h1>
+            <p>Format, validate, and beautify JSON data. 100% client-side processing.</p>
+        </div>
+
+        <div class="controls">
+            <button class="btn btn-primary" id="formatBtn">Format / Beautify</button>
+            <button class="btn btn-secondary" id="minifyBtn">Minify</button>
+            <button class="btn btn-secondary" id="validateBtn">Validate</button>
+            <button class="btn btn-secondary" id="clearBtn">Clear</button>
+            <div class="indent-control">
+                <label>Indent:</label>
+                <select id="indentSelect">
+                    <option value="2">2 spaces</option>
+                    <option value="4" selected>4 spaces</option>
+                    <option value="\t">Tab</option>
+                </select>
+            </div>
+        </div>
+
+        <div class="editor-container">
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <h3>Input JSON</h3>
+                    <div class="editor-actions">
+                        <button onclick="loadSample()">Sample</button>
+                        <button onclick="pasteFromClipboard()">Paste</button>
+                    </div>
+                </div>
+                <textarea id="inputJson" placeholder="Paste your JSON here..."></textarea>
+            </div>
+            <div class="editor-panel">
+                <div class="editor-header">
+                    <h3>Formatted Output</h3>
+                    <div class="editor-actions">
+                        <button onclick="copyOutput()">Copy</button>
+                        <button onclick="downloadJson()">Download</button>
+                    </div>
+                </div>
+                <div class="output-panel" id="outputJson"></div>
+            </div>
+        </div>
+
+        <div class="status-bar">
+            <span id="statusText">Ready</span>
+            <span id="statsText"></span>
+        </div>
+
+        <div class="info-section">
+            <h2>About JSON Formatter</h2>
+            <p>Format and validate your JSON data with ease. This tool helps you debug JSON issues and make your data readable.</p>
+            <p><strong>Features:</strong></p>
+            <p>• Format and beautify JSON with customizable indentation<br>
+            • Minify JSON for production use<br>
+            • Real-time validation with error messages<br>
+            • Syntax highlighting for better readability<br>
+            • 100% client-side processing</p>
+        </div>
+    </div>
+
+    <div class="footer-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <script>
+        const inputJson = document.getElementById('inputJson');
+        const outputJson = document.getElementById('outputJson');
+        const statusText = document.getElementById('statusText');
+        const statsText = document.getElementById('statsText');
+        const indentSelect = document.getElementById('indentSelect');
+
+        function formatJSON(minify = false) {
+            const input = inputJson.value.trim();
+            if (!input) {
+                statusText.textContent = 'Please enter JSON data';
+                statusText.className = 'status-invalid';
+                return;
+            }
+
+            try {
+                const parsed = JSON.parse(input);
+                const indent = minify ? 0 : (indentSelect.value === '\t' ? '\t' : parseInt(indentSelect.value));
+                const formatted = JSON.stringify(parsed, null, indent);
+                
+                outputJson.innerHTML = syntaxHighlight(formatted);
+                statusText.textContent = minify ? '✓ Minified successfully' : '✓ Formatted successfully';
+                statusText.className = 'status-valid';
+                
+                const lines = formatted.split('\n').length;
+                const chars = formatted.length;
+                statsText.textContent = `${lines} lines, ${chars} characters`;
+            } catch (e) {
+                statusText.textContent = '✗ Error: ' + e.message;
+                statusText.className = 'status-invalid';
+                outputJson.textContent = '';
+            }
+        }
+
+        function validateJSON() {
+            const input = inputJson.value.trim();
+            if (!input) {
+                statusText.textContent = 'Please enter JSON data';
+                statusText.className = 'status-invalid';
+                return;
+            }
+
+            try {
+                JSON.parse(input);
+                statusText.textContent = '✓ Valid JSON';
+                statusText.className = 'status-valid';
+            } catch (e) {
+                statusText.textContent = '✗ Invalid JSON: ' + e.message;
+                statusText.className = 'status-invalid';
+            }
+        }
+
+        function syntaxHighlight(json) {
+            return json.replace(/(".*?"|\{|\}|\[|\]|\:|,|\btrue\b|\bfalse\b|\bnull\b|\d+)/g, match => {
+                if (/^".*"$/.test(match)) return `<span class="json-string">${match}</span>`;
+                if (/\d+/.test(match)) return `<span class="json-number">${match}</span>`;
+                if (/true|false/.test(match)) return `<span class="json-boolean">${match}</span>`;
+                if (/null/.test(match)) return `<span class="json-null">${match}</span>`;
+                if (/[{}]/.test(match)) return `<span class="json-key">${match}</span>`;
+                return match;
+            });
+        }
+
+        function loadSample() {
+            const sample = {
+                "name": "John Doe",
+                "age": 30,
+                "email": "john@example.com",
+                "isActive": true,
+                "address": {
+                    "street": "123 Main St",
+                    "city": "New York",
+                    "country": "USA"
+                },
+                "hobbies": ["reading", "gaming", "coding"]
+            };
+            inputJson.value = JSON.stringify(sample);
+            formatJSON();
+        }
+
+        async function pasteFromClipboard() {
+            try {
+                const text = await navigator.clipboard.readText();
+                inputJson.value = text;
+                formatJSON();
+            } catch (err) {
+                alert('Failed to read clipboard');
+            }
+        }
+
+        function copyOutput() {
+            const text = outputJson.textContent;
+            if (text) {
+                navigator.clipboard.writeText(text);
+                alert('Copied to clipboard!');
+            }
+        }
+
+        function downloadJson() {
+            const text = outputJson.textContent;
+            if (text) {
+                const blob = new Blob([text], { type: 'application/json' });
+                const url = URL.createObjectURL(blob);
+                const a = document.createElement('a');
+                a.href = url;
+                a.download = 'formatted.json';
+                a.click();
+                URL.revokeObjectURL(url);
+            }
+        }
+
+        document.getElementById('formatBtn').addEventListener('click', () => formatJSON());
+        document.getElementById('minifyBtn').addEventListener('click', () => formatJSON(true));
+        document.getElementById('validateBtn').addEventListener('click', validateJSON);
+        document.getElementById('clearBtn').addEventListener('click', () => {
+            inputJson.value = '';
+            outputJson.innerHTML = '';
+            statusText.textContent = 'Ready';
+            statusText.className = '';
+            statsText.textContent = '';
+        });
+
+        inputJson.addEventListener('input', () => {
+            if (inputJson.value.trim()) {
+                formatJSON();
+            }
+        });
+    </script>
+</body>
+</html>

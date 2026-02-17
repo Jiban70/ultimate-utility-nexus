@@ -1,0 +1,709 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ultimate Utility Nexus | 40+ Free Online Tools - Privacy First</title>
+    <meta name="description" content="Ultimate Utility Nexus offers 40+ free online tools for PDF, image, video, audio, and developer tasks. 100% client-side processing - your data never leaves your device. Fast, private, and secure.">
+    <meta name="keywords" content="free online tools, PDF tools, image converter, video converter, audio converter, developer tools, privacy first, client-side processing, HEIC to JPG, WEBP to PNG, PDF merger, PDF splitter, JSON formatter, QR generator, password generator, screen recorder, file converter, online utility, no upload needed, secure tools, fast conversion, bulk image resize, PDF compressor, metadata cleaner, EXIF stripper, unit converter, loan calculator, word counter, diff checker, base64 decoder, HTML beautifier, CSV to Excel, timezone scheduler, color picker, favicon generator, UUID generator, ZIP creator, cron visualizer">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <meta property="og:title" content="Ultimate Utility Nexus | 40+ Free Online Tools">
+    <meta property="og:description" content="Privacy-first online tools. 100% client-side processing. No data leaves your device.">
+    <meta property="og:type" content="website">
+    <meta property="og:url" content="https://jiban70.github.io/ultimate-utility-nexus/">
+    <meta name="twitter:card" content="summary_large_image">
+    <meta name="twitter:title" content="Ultimate Utility Nexus | 40+ Free Online Tools">
+    <meta name="twitter:description" content="Privacy-first online tools. 100% client-side processing.">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%9B%A0%EF%B8%8F%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+            --warning: #f59e0b;
+        }
+        body {
+            font-family: 'Segoe UI', system-ui, -apple-system, sans-serif;
+            background-color: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.6;
+            min-height: 100vh;
+        }
+        /* Header Banner Ad */
+        .header-ad {
+            width: 100%;
+            background: var(--bg-secondary);
+            border-bottom: 2px dashed var(--accent);
+            padding: 15px;
+            text-align: center;
+        }
+        .ad-banner {
+            max-width: 728px;
+            height: 90px;
+            margin: 0 auto;
+            border: 2px dashed var(--accent);
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: var(--accent);
+            font-size: 14px;
+            background: rgba(56, 189, 248, 0.05);
+        }
+        /* Navigation */
+        nav {
+            background: var(--bg-secondary);
+            padding: 1rem 2rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            box-shadow: 0 2px 20px rgba(0,0,0,0.3);
+        }
+        .logo {
+            font-size: 1.5rem;
+            font-weight: bold;
+            color: var(--accent);
+            text-decoration: none;
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+        }
+        .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .nav-links a:hover { color: var(--accent); }
+        /* Hero Section */
+        .hero {
+            text-align: center;
+            padding: 4rem 2rem;
+            background: linear-gradient(135deg, var(--bg-primary) 0%, var(--bg-secondary) 100%);
+        }
+        .hero h1 {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            background: linear-gradient(135deg, var(--accent) 0%, #818cf8 100%);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+        }
+        .hero p {
+            font-size: 1.2rem;
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto 2rem;
+        }
+        .hero-badges {
+            display: flex;
+            justify-content: center;
+            gap: 1rem;
+            flex-wrap: wrap;
+        }
+        .badge {
+            background: var(--bg-card);
+            padding: 0.5rem 1rem;
+            border-radius: 20px;
+            font-size: 0.9rem;
+            color: var(--accent);
+            border: 1px solid var(--accent);
+        }
+        /* Search Bar */
+        .search-container {
+            max-width: 600px;
+            margin: 2rem auto;
+            padding: 0 2rem;
+        }
+        .search-box {
+            width: 100%;
+            padding: 1rem 1.5rem;
+            border: 2px solid var(--bg-card);
+            border-radius: 50px;
+            background: var(--bg-secondary);
+            color: var(--text-primary);
+            font-size: 1rem;
+            transition: border-color 0.3s;
+        }
+        .search-box:focus {
+            outline: none;
+            border-color: var(--accent);
+        }
+        .search-box::placeholder { color: var(--text-secondary); }
+        /* Tools Grid */
+        .tools-section {
+            padding: 3rem 2rem;
+            max-width: 1400px;
+            margin: 0 auto;
+        }
+        .section-title {
+            font-size: 1.8rem;
+            margin-bottom: 1.5rem;
+            color: var(--accent);
+            display: flex;
+            align-items: center;
+            gap: 10px;
+        }
+        .tools-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+            gap: 1.5rem;
+            margin-bottom: 3rem;
+        }
+        .tool-card {
+            background: var(--bg-secondary);
+            border-radius: 12px;
+            padding: 1.5rem;
+            text-decoration: none;
+            color: var(--text-primary);
+            transition: all 0.3s ease;
+            border: 1px solid transparent;
+            position: relative;
+            overflow: hidden;
+        }
+        .tool-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: 0;
+            right: 0;
+            height: 3px;
+            background: linear-gradient(90deg, var(--accent), #818cf8);
+            transform: scaleX(0);
+            transition: transform 0.3s;
+        }
+        .tool-card:hover {
+            transform: translateY(-5px);
+            border-color: var(--accent);
+            box-shadow: 0 10px 40px rgba(56, 189, 248, 0.2);
+        }
+        .tool-card:hover::before { transform: scaleX(1); }
+        .tool-icon {
+            font-size: 2.5rem;
+            margin-bottom: 1rem;
+        }
+        .tool-card h3 {
+            font-size: 1.1rem;
+            margin-bottom: 0.5rem;
+            color: var(--text-primary);
+        }
+        .tool-card p {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            line-height: 1.5;
+        }
+        .tool-tag {
+            display: inline-block;
+            background: rgba(56, 189, 248, 0.1);
+            color: var(--accent);
+            padding: 0.2rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.75rem;
+            margin-top: 0.8rem;
+        }
+        /* Features Section */
+        .features {
+            background: var(--bg-secondary);
+            padding: 4rem 2rem;
+        }
+        .features-grid {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+            gap: 2rem;
+        }
+        .feature {
+            text-align: center;
+            padding: 2rem;
+        }
+        .feature-icon {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+        }
+        .feature h3 {
+            color: var(--accent);
+            margin-bottom: 0.5rem;
+        }
+        .feature p {
+            color: var(--text-secondary);
+        }
+        /* Footer */
+        footer {
+            background: var(--bg-primary);
+            padding: 3rem 2rem 2rem;
+            border-top: 1px solid var(--bg-card);
+        }
+        .footer-ad {
+            width: 100%;
+            margin-bottom: 2rem;
+        }
+        .footer-content {
+            max-width: 1200px;
+            margin: 0 auto;
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr));
+            gap: 2rem;
+        }
+        .footer-section h4 {
+            color: var(--accent);
+            margin-bottom: 1rem;
+        }
+        .footer-section ul {
+            list-style: none;
+        }
+        .footer-section li {
+            margin-bottom: 0.5rem;
+        }
+        .footer-section a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .footer-section a:hover { color: var(--accent); }
+        .footer-bottom {
+            text-align: center;
+            padding-top: 2rem;
+            margin-top: 2rem;
+            border-top: 1px solid var(--bg-card);
+            color: var(--text-secondary);
+        }
+        /* Mobile Responsive */
+        @media (max-width: 768px) {
+            .hero h1 { font-size: 2rem; }
+            .nav-links { display: none; }
+            .tools-grid { grid-template-columns: 1fr; }
+            .ad-banner { height: 50px; font-size: 12px; }
+        }
+        /* Hidden class for search */
+        .hidden { display: none !important; }
+    </style>
+</head>
+<body>
+    <!-- Header Ad Banner -->
+    <div class="header-ad">
+        <div class="ad-banner">
+            📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+        </div>
+    </div>
+
+    <!-- Navigation -->
+    <nav>
+        <a href="index.html" class="logo">
+            <span>🛠️</span> Ultimate Utility Nexus
+        </a>
+        <ul class="nav-links">
+            <li><a href="#image-tools">Image</a></li>
+            <li><a href="#pdf-tools">PDF</a></li>
+            <li><a href="#video-tools">Video/Audio</a></li>
+            <li><a href="#dev-tools">Developer</a></li>
+            <li><a href="#text-tools">Text/Utils</a></li>
+        </ul>
+    </nav>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <h1>40+ Free Online Tools</h1>
+        <p>Privacy-first utilities that run entirely in your browser. No uploads, no servers, no data collection. Your files never leave your device.</p>
+        <div class="hero-badges">
+            <span class="badge">🔒 100% Private</span>
+            <span class="badge">⚡ Lightning Fast</span>
+            <span class="badge">💯 Free Forever</span>
+            <span class="badge">📱 Mobile Friendly</span>
+        </div>
+    </section>
+
+    <!-- Search -->
+    <div class="search-container">
+        <input type="text" class="search-box" id="searchBox" placeholder="🔍 Search tools (e.g., 'PDF', 'image', 'converter'...)">
+    </div>
+
+    <!-- Image Tools -->
+    <section class="tools-section" id="image-tools">
+        <h2 class="section-title">🖼️ Image Tools</h2>
+        <div class="tools-grid">
+            <a href="heic-to-jpg.html" class="tool-card" data-keywords="heic jpg image converter ios photo">
+                <div class="tool-icon">📸</div>
+                <h3>HEIC to JPG</h3>
+                <p>Convert iPhone HEIC photos to JPG format instantly in your browser.</p>
+                <span class="tool-tag">Image Converter</span>
+            </a>
+            <a href="webp-to-png.html" class="tool-card" data-keywords="webp png image converter web">
+                <div class="tool-icon">🌐</div>
+                <h3>WEBP to PNG</h3>
+                <p>Convert WEBP images to PNG format with transparency support.</p>
+                <span class="tool-tag">Image Converter</span>
+            </a>
+            <a href="svg-to-png.html" class="tool-card" data-keywords="svg png vector image converter">
+                <div class="tool-icon">🎨</div>
+                <h3>SVG to PNG</h3>
+                <p>Convert SVG vector graphics to PNG raster images.</p>
+                <span class="tool-tag">Vector Converter</span>
+            </a>
+            <a href="bulk-image-resize.html" class="tool-card" data-keywords="image resize bulk batch photo dimensions">
+                <div class="tool-icon">📐</div>
+                <h3>Bulk Image Resize</h3>
+                <p>Resize multiple images at once to your desired dimensions.</p>
+                <span class="tool-tag">Batch Processing</span>
+            </a>
+            <a href="dpi-converter.html" class="tool-card" data-keywords="dpi resolution image ppi print quality">
+                <div class="tool-icon">🔍</div>
+                <h3>DPI Converter</h3>
+                <p>Change image DPI/PPI resolution for print and web.</p>
+                <span class="tool-tag">Image Properties</span>
+            </a>
+            <a href="exif-stripper.html" class="tool-card" data-keywords="exif metadata remove privacy photo data">
+                <div class="tool-icon">🛡️</div>
+                <h3>EXIF Stripper</h3>
+                <p>Remove metadata from photos to protect your privacy.</p>
+                <span class="tool-tag">Privacy Tool</span>
+            </a>
+            <a href="favicon-gen.html" class="tool-card" data-keywords="favicon ico icon generator website">
+                <div class="tool-icon">🔖</div>
+                <h3>Favicon Generator</h3>
+                <p>Create favicon files for your website from any image.</p>
+                <span class="tool-tag">Web Tool</span>
+            </a>
+            <a href="color-picker.html" class="tool-card" data-keywords="color picker hex rgb palette designer">
+                <div class="tool-icon">🎨</div>
+                <h3>Color Picker</h3>
+                <p>Pick colors from images and get HEX, RGB, HSL values.</p>
+                <span class="tool-tag">Design Tool</span>
+            </a>
+            <a href="aspect-ratio-calc.html" class="tool-card" data-keywords="aspect ratio calculator dimensions video image">
+                <div class="tool-icon">⬜</div>
+                <h3>Aspect Ratio Calculator</h3>
+                <p>Calculate aspect ratios for images, videos, and screens.</p>
+                <span class="tool-tag">Calculator</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- PDF Tools -->
+    <section class="tools-section" id="pdf-tools">
+        <h2 class="section-title">📄 PDF Tools</h2>
+        <div class="tools-grid">
+            <a href="merge-pdf.html" class="tool-card" data-keywords="pdf merge combine join multiple files">
+                <div class="tool-icon">📑</div>
+                <h3>Merge PDF</h3>
+                <p>Combine multiple PDF files into one document.</p>
+                <span class="tool-tag">PDF Editor</span>
+            </a>
+            <a href="split-pdf.html" class="tool-card" data-keywords="pdf split separate extract pages">
+                <div class="tool-icon">✂️</div>
+                <h3>Split PDF</h3>
+                <p>Extract pages or split PDF into multiple files.</p>
+                <span class="tool-tag">PDF Editor</span>
+            </a>
+            <a href="compress-pdf.html" class="tool-card" data-keywords="pdf compress reduce size optimize">
+                <div class="tool-icon">🗜️</div>
+                <h3>Compress PDF</h3>
+                <p>Reduce PDF file size while maintaining quality.</p>
+                <span class="tool-tag">PDF Optimizer</span>
+            </a>
+            <a href="pdf-unlock.html" class="tool-card" data-keywords="pdf unlock password remove decrypt">
+                <div class="tool-icon">🔓</div>
+                <h3>PDF Unlock</h3>
+                <p>Remove password protection from PDF files.</p>
+                <span class="tool-tag">PDF Security</span>
+            </a>
+            <a href="pdf-watermark.html" class="tool-card" data-keywords="pdf watermark add text image stamp">
+                <div class="tool-icon">💧</div>
+                <h3>PDF Watermark</h3>
+                <p>Add text or image watermarks to PDF documents.</p>
+                <span class="tool-tag">PDF Editor</span>
+            </a>
+            <a href="pdf-page-number.html" class="tool-card" data-keywords="pdf page number add pagination">
+                <div class="tool-icon">🔢</div>
+                <h3>PDF Page Number</h3>
+                <p>Add page numbers to PDF documents.</p>
+                <span class="tool-tag">PDF Editor</span>
+            </a>
+            <a href="pdf-metadata-cleaner.html" class="tool-card" data-keywords="pdf metadata clean remove properties">
+                <div class="tool-icon">🧹</div>
+                <h3>PDF Metadata Cleaner</h3>
+                <p>Remove metadata and properties from PDF files.</p>
+                <span class="tool-tag">Privacy Tool</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Video & Audio Tools -->
+    <section class="tools-section" id="video-tools">
+        <h2 class="section-title">🎬 Video & Audio Tools</h2>
+        <div class="tools-grid">
+            <a href="video-to-mp3.html" class="tool-card" data-keywords="video mp3 audio extract converter">
+                <div class="tool-icon">🎵</div>
+                <h3>Video to MP3</h3>
+                <p>Extract audio from video files as MP3.</p>
+                <span class="tool-tag">Audio Extractor</span>
+            </a>
+            <a href="hevc-to-mp4.html" class="tool-card" data-keywords="hevc mp4 h265 h264 video converter">
+                <div class="tool-icon">🎥</div>
+                <h3>HEVC to MP4</h3>
+                <p>Convert HEVC/H.265 videos to MP4 format.</p>
+                <span class="tool-tag">Video Converter</span>
+            </a>
+            <a href="video-trimmer.html" class="tool-card" data-keywords="video trim cut edit clip">
+                <div class="tool-icon">✂️</div>
+                <h3>Video Trimmer</h3>
+                <p>Trim and cut video files to desired length.</p>
+                <span class="tool-tag">Video Editor</span>
+            </a>
+            <a href="audio-trimmer.html" class="tool-card" data-keywords="audio trim cut edit mp3 wav">
+                <div class="tool-icon">🎧</div>
+                <h3>Audio Trimmer</h3>
+                <p>Trim and cut audio files precisely.</p>
+                <span class="tool-tag">Audio Editor</span>
+            </a>
+            <a href="screen-recorder.html" class="tool-card" data-keywords="screen record capture video desktop">
+                <div class="tool-icon">📺</div>
+                <h3>Screen Recorder</h3>
+                <p>Record your screen directly in the browser.</p>
+                <span class="tool-tag">Recorder</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Developer Tools -->
+    <section class="tools-section" id="dev-tools">
+        <h2 class="section-title">💻 Developer Tools</h2>
+        <div class="tools-grid">
+            <a href="json-formatter.html" class="tool-card" data-keywords="json format validate beautify parser">
+                <div class="tool-icon">📋</div>
+                <h3>JSON Formatter</h3>
+                <p>Format, validate, and beautify JSON data.</p>
+                <span class="tool-tag">Data Tool</span>
+            </a>
+            <a href="sql-formatter.html" class="tool-card" data-keywords="sql format query beautify database">
+                <div class="tool-icon">🗄️</div>
+                <h3>SQL Formatter</h3>
+                <p>Format and beautify SQL queries.</p>
+                <span class="tool-tag">Database Tool</span>
+            </a>
+            <a href="html-beautifier.html" class="tool-card" data-keywords="html beautify format clean code">
+                <div class="tool-icon">🌐</div>
+                <h3>HTML Beautifier</h3>
+                <p>Format and clean up HTML code.</p>
+                <span class="tool-tag">Code Tool</span>
+            </a>
+            <a href="base64-decode.html" class="tool-card" data-keywords="base64 encode decode converter">
+                <div class="tool-icon">🔤</div>
+                <h3>Base64 Decoder</h3>
+                <p>Encode and decode Base64 strings and files.</p>
+                <span class="tool-tag">Encoder</span>
+            </a>
+            <a href="diff-checker.html" class="tool-card" data-keywords="diff compare text code difference">
+                <div class="tool-icon">⚖️</div>
+                <h3>Diff Checker</h3>
+                <p>Compare two texts or code files.</p>
+                <span class="tool-tag">Comparison</span>
+            </a>
+            <a href="uuid-generator.html" class="tool-card" data-keywords="uuid guid generate unique identifier">
+                <div class="tool-icon">🔑</div>
+                <h3>UUID Generator</h3>
+                <p>Generate UUIDs/GUIDs instantly.</p>
+                <span class="tool-tag">Generator</span>
+            </a>
+            <a href="cron-visualizer.html" class="tool-card" data-keywords="cron schedule visualizer expression parser">
+                <div class="tool-icon">⏰</div>
+                <h3>Cron Visualizer</h3>
+                <p>Understand and validate cron expressions.</p>
+                <span class="tool-tag">Scheduler</span>
+            </a>
+            <a href="qr-generator.html" class="tool-card" data-keywords="qr code generate barcode scanner">
+                <div class="tool-icon">📱</div>
+                <h3>QR Generator</h3>
+                <p>Create QR codes for URLs, text, and more.</p>
+                <span class="tool-tag">Generator</span>
+            </a>
+            <a href="zip-creator.html" class="tool-card" data-keywords="zip create archive compress files">
+                <div class="tool-icon">📦</div>
+                <h3>ZIP Creator</h3>
+                <p>Create ZIP archives from multiple files.</p>
+                <span class="tool-tag">Archive</span>
+            </a>
+            <a href="csv-to-excel.html" class="tool-card" data-keywords="csv excel convert spreadsheet xlsx">
+                <div class="tool-icon">📊</div>
+                <h3>CSV to Excel</h3>
+                <p>Convert CSV files to Excel format.</p>
+                <span class="tool-tag">Converter</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Text & Utility Tools -->
+    <section class="tools-section" id="text-tools">
+        <h2 class="section-title">📝 Text & Utility Tools</h2>
+        <div class="tools-grid">
+            <a href="word-counter.html" class="tool-card" data-keywords="word count character text analyze">
+                <div class="tool-icon">📝</div>
+                <h3>Word Counter</h3>
+                <p>Count words, characters, and analyze text.</p>
+                <span class="tool-tag">Text Tool</span>
+            </a>
+            <a href="dupe-line-remover.html" class="tool-card" data-keywords="duplicate line remove text clean">
+                <div class="tool-icon">🗑️</div>
+                <h3>Duplicate Line Remover</h3>
+                <p>Remove duplicate lines from text.</p>
+                <span class="tool-tag">Text Tool</span>
+            </a>
+            <a href="bulk-find-replace.html" class="tool-card" data-keywords="find replace text bulk multiple">
+                <div class="tool-icon">🔄</div>
+                <h3>Bulk Find & Replace</h3>
+                <p>Find and replace text in bulk.</p>
+                <span class="tool-tag">Text Tool</span>
+            </a>
+            <a href="secure-pass-gen.html" class="tool-card" data-keywords="password generate secure random strong">
+                <div class="tool-icon">🔐</div>
+                <h3>Secure Password Generator</h3>
+                <p>Generate strong, secure passwords.</p>
+                <span class="tool-tag">Security</span>
+            </a>
+            <a href="loan-calculator.html" class="tool-card" data-keywords="loan calculator mortgage interest payment">
+                <div class="tool-icon">💰</div>
+                <h3>Loan Calculator</h3>
+                <p>Calculate loan payments and interest.</p>
+                <span class="tool-tag">Calculator</span>
+            </a>
+            <a href="unit-converter.html" class="tool-card" data-keywords="unit converter length weight temperature">
+                <div class="tool-icon">📏</div>
+                <h3>Unit Converter</h3>
+                <p>Convert between various units of measurement.</p>
+                <span class="tool-tag">Converter</span>
+            </a>
+            <a href="timezone-scheduler.html" class="tool-card" data-keywords="timezone schedule meeting time converter">
+                <div class="tool-icon">🌍</div>
+                <h3>Timezone Scheduler</h3>
+                <p>Schedule meetings across time zones.</p>
+                <span class="tool-tag">Time Tool</span>
+            </a>
+            <a href="speed-test.html" class="tool-card" data-keywords="speed test internet network ping bandwidth">
+                <div class="tool-icon">⚡</div>
+                <h3>Speed Test</h3>
+                <p>Test your internet connection speed.</p>
+                <span class="tool-tag">Network</span>
+            </a>
+            <a href="privacy-policy-gen.html" class="tool-card" data-keywords="privacy policy generator website legal">
+                <div class="tool-icon">📜</div>
+                <h3>Privacy Policy Generator</h3>
+                <p>Generate privacy policy for your website.</p>
+                <span class="tool-tag">Legal Tool</span>
+            </a>
+        </div>
+    </section>
+
+    <!-- Features -->
+    <section class="features">
+        <div class="features-grid">
+            <div class="feature">
+                <div class="feature-icon">🔒</div>
+                <h3>100% Private</h3>
+                <p>All processing happens in your browser. Your files never leave your device.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">⚡</div>
+                <h3>Lightning Fast</h3>
+                <p>No server uploads means instant processing. Get results in seconds.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">💯</div>
+                <h3>Free Forever</h3>
+                <p>All tools are completely free to use. No hidden fees or subscriptions.</p>
+            </div>
+            <div class="feature">
+                <div class="feature-icon">📱</div>
+                <h3>Works Everywhere</h3>
+                <p>Use on any device with a modern browser. Desktop, tablet, or mobile.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer>
+        <div class="footer-ad">
+            <div class="ad-banner">
+                📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com
+            </div>
+        </div>
+        <div class="footer-content">
+            <div class="footer-section">
+                <h4>Image Tools</h4>
+                <ul>
+                    <li><a href="heic-to-jpg.html">HEIC to JPG</a></li>
+                    <li><a href="webp-to-png.html">WEBP to PNG</a></li>
+                    <li><a href="svg-to-png.html">SVG to PNG</a></li>
+                    <li><a href="bulk-image-resize.html">Bulk Resize</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>PDF Tools</h4>
+                <ul>
+                    <li><a href="merge-pdf.html">Merge PDF</a></li>
+                    <li><a href="split-pdf.html">Split PDF</a></li>
+                    <li><a href="compress-pdf.html">Compress PDF</a></li>
+                    <li><a href="pdf-unlock.html">PDF Unlock</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Developer Tools</h4>
+                <ul>
+                    <li><a href="json-formatter.html">JSON Formatter</a></li>
+                    <li><a href="base64-decode.html">Base64 Decoder</a></li>
+                    <li><a href="diff-checker.html">Diff Checker</a></li>
+                    <li><a href="uuid-generator.html">UUID Generator</a></li>
+                </ul>
+            </div>
+            <div class="footer-section">
+                <h4>Utilities</h4>
+                <ul>
+                    <li><a href="qr-generator.html">QR Generator</a></li>
+                    <li><a href="secure-pass-gen.html">Password Generator</a></li>
+                    <li><a href="loan-calculator.html">Loan Calculator</a></li>
+                    <li><a href="unit-converter.html">Unit Converter</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-bottom">
+            <p>&copy; 2026 Ultimate Utility Nexus by Jiban70. All rights reserved.</p>
+            <p>🔒 Privacy First | ⚡ Client-Side Processing | 💯 Free Forever</p>
+        </div>
+    </footer>
+
+    <script>
+        // Search functionality
+        document.getElementById('searchBox').addEventListener('input', function(e) {
+            const searchTerm = e.target.value.toLowerCase();
+            const cards = document.querySelectorAll('.tool-card');
+            
+            cards.forEach(card => {
+                const keywords = card.getAttribute('data-keywords').toLowerCase();
+                const title = card.querySelector('h3').textContent.toLowerCase();
+                const description = card.querySelector('p').textContent.toLowerCase();
+                
+                if (keywords.includes(searchTerm) || title.includes(searchTerm) || description.includes(searchTerm)) {
+                    card.classList.remove('hidden');
+                } else {
+                    card.classList.add('hidden');
+                }
+            });
+        });
+    </script>
+</body>
+</html>

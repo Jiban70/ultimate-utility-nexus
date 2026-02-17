@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>CSV to Excel Converter | Convert CSV to XLSX - Ultimate Utility Nexus</title>
+    <meta name="description" content="Convert CSV files to Excel format online. Free CSV to XLSX converter with client-side processing.">
+    <meta name="keywords" content="csv to excel, csv converter, convert csv, csv to xlsx, excel converter, online csv converter">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/csv-to-excel.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%93%8A%3C/text%3E%3C/svg%3E">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/xlsx/0.18.5/xlsx.full.min.js"></script>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #334155; --text-primary: #f8fafc; --text-secondary: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+        .header-ad { width: 100%; background: var(--bg-secondary); border-bottom: 2px dashed var(--accent); padding: 15px; text-align: center; }
+        .ad-banner { max-width: 728px; height: 90px; margin: 0 auto; border: 2px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 14px; background: rgba(56, 189, 248, 0.05); }
+        nav { background: var(--bg-secondary); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .back-link { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 800px; margin: 0 auto; padding: 2rem; }
+        .tool-header { text-align: center; margin-bottom: 2rem; }
+        .tool-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .upload-area { border: 3px dashed var(--bg-card); border-radius: 16px; padding: 3rem; text-align: center; background: var(--bg-secondary); transition: all 0.3s; cursor: pointer; margin-bottom: 2rem; }
+        .upload-area:hover, .upload-area.dragover { border-color: var(--accent); background: rgba(56, 189, 248, 0.05); }
+        .upload-icon { font-size: 4rem; margin-bottom: 1rem; }
+        .upload-text { font-size: 1.2rem; margin-bottom: 0.5rem; }
+        .upload-hint { color: var(--text-secondary); font-size: 0.9rem; }
+        #fileInput { display: none; }
+        .preview-section { background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; display: none; }
+        .preview-section.active { display: block; }
+        .preview-section h3 { color: var(--accent); margin-bottom: 1rem; }
+        .preview-table { width: 100%; overflow-x: auto; }
+        .preview-table table { width: 100%; border-collapse: collapse; font-size: 0.9rem; }
+        .preview-table th, .preview-table td { padding: 0.5rem; border: 1px solid var(--bg-card); text-align: left; }
+        .preview-table th { background: var(--bg-card); }
+        .btn-primary { width: 100%; padding: 1rem 2rem; background: linear-gradient(135deg, var(--accent) 0%, var(--accent-hover) 100%); color: var(--bg-primary); border: none; border-radius: 8px; font-size: 1.1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 5px 20px rgba(56, 189, 248, 0.4); }
+        .btn-primary:disabled { opacity: 0.5; cursor: not-allowed; transform: none; }
+        .options { background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; margin-bottom: 2rem; }
+        .option-group { margin-bottom: 1rem; }
+        .option-group:last-child { margin-bottom: 0; }
+        .option-group label { display: flex; align-items: center; gap: 0.5rem; cursor: pointer; }
+        .option-group input[type="checkbox"] { width: 20px; height: 20px; accent-color: var(--accent); }
+        .processing-overlay { position: fixed; top: 0; left: 0; right: 0; bottom: 0; background: rgba(15, 23, 42, 0.95); display: none; align-items: center; justify-content: center; z-index: 9999; flex-direction: column; }
+        .processing-overlay.active { display: flex; }
+        .spinner { width: 60px; height: 60px; border: 4px solid var(--bg-card); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 1rem; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .processing-text { font-size: 1.2rem; color: var(--accent); margin-bottom: 2rem; }
+        .ad-slot { width: 300px; height: 600px; border: 2px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); text-align: center; padding: 1rem; }
+        .footer-ad { width: 100%; padding: 2rem; background: var(--bg-secondary); margin-top: 3rem; }
+        .info-section { margin-top: 3rem; padding: 2rem; background: var(--bg-secondary); border-radius: 12px; }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) { .tool-header h1 { font-size: 1.8rem; } .upload-area { padding: 2rem 1rem; } .ad-banner { height: 50px; font-size: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <nav><a href="index.html" class="logo"><span>🛠️</span> Ultimate Utility Nexus</a><a href="index.html#dev-tools" class="back-link">← Back to Tools</a></nav>
+    <div class="container">
+        <div class="tool-header"><h1>📊 CSV to Excel Converter</h1><p>Convert CSV files to Excel format. 100% client-side processing.</p></div>
+        <div class="upload-area" id="uploadArea"><div class="upload-icon">📁</div><div class="upload-text">Drop CSV file here or click to browse</div><div class="upload-hint">Supports: .csv files</div><input type="file" id="fileInput" accept=".csv"></div>
+        <div class="options"><div class="option-group"><label><input type="checkbox" id="hasHeaders" checked><span>First row contains headers</span></label></div></div>
+        <div class="preview-section" id="previewSection"><h3>Preview (First 10 rows)</h3><div class="preview-table" id="previewTable"></div></div>
+        <button class="btn-primary" id="convertBtn" disabled>Convert to Excel</button>
+        <div class="info-section"><h2>About CSV to Excel</h2><p>Convert your CSV files to Excel format (.xlsx) with ease.</p><p><strong>Features:</strong></p><p>• Convert CSV to Excel format<br>• Preview data before conversion<br>• Header row support<br>• 100% client-side processing<br>• Fast and private</p></div>
+    </div>
+    <div class="processing-overlay" id="processingOverlay"><div class="spinner"></div><div class="processing-text">Converting...</div><div class="ad-slot">📢 Advertisement Space<br><br>300x600px<br><br>SPONSOR JIBAN70</div></div>
+    <div class="footer-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <script>
+        const uploadArea = document.getElementById('uploadArea');
+        const fileInput = document.getElementById('fileInput');
+        const convertBtn = document.getElementById('convertBtn');
+        const previewSection = document.getElementById('previewSection');
+        const previewTable = document.getElementById('previewTable');
+        const hasHeaders = document.getElementById('hasHeaders');
+        const processingOverlay = document.getElementById('processingOverlay');
+        let csvData = null;
+        let fileName = '';
+        uploadArea.addEventListener('click', () => fileInput.click());
+        uploadArea.addEventListener('dragover', (e) => { e.preventDefault(); uploadArea.classList.add('dragover'); });
+        uploadArea.addEventListener('dragleave', () => uploadArea.classList.remove('dragover'));
+        uploadArea.addEventListener('drop', (e) => { e.preventDefault(); uploadArea.classList.remove('dragover'); if (e.dataTransfer.files.length) handleFile(e.dataTransfer.files[0]); });
+        fileInput.addEventListener('change', (e) => { if (e.target.files.length) handleFile(e.target.files[0]); });
+        function handleFile(file) {
+            if (!file.name.endsWith('.csv')) { alert('Please select a CSV file'); return; }
+            fileName = file.name.replace('.csv', '');
+            const reader = new FileReader();
+            reader.onload = (e) => { csvData = e.target.result; showPreview(csvData); convertBtn.disabled = false; };
+            reader.readAsText(file);
+        }
+        function showPreview(data) { const rows = data.split('\n').filter(r => r.trim()).slice(0, 11); const headers = hasHeaders.checked ? rows[0].split(',') : rows[0].split(',').map((_, i) => `Column ${i + 1}`); const dataRows = hasHeaders.checked ? rows.slice(1) : rows; let html = '<table><thead><tr>'; headers.forEach(h => html += `<th>${h.trim()}</th>`); html += '</tr></thead><tbody>'; dataRows.forEach(row => { html += '<tr>'; row.split(',').forEach(cell => { html += `<td>${cell.trim()}</td>`; }); html += '</tr>'; }); html += '</tbody></table>'; previewTable.innerHTML = html; previewSection.classList.add('active'); }
+        convertBtn.addEventListener('click', () => { if (!csvData) return; processingOverlay.classList.add('active'); setTimeout(() => { const workbook = XLSX.utils.book_new(); const worksheet = XLSX.utils.csv_to_sheet(csvData); XLSX.utils.book_append_sheet(workbook, worksheet, 'Sheet1'); XLSX.writeFile(workbook, fileName + '.xlsx'); processingOverlay.classList.remove('active'); }, 1500); });
+    </script>
+</body>
+</html>

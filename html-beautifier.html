@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>HTML Beautifier | Format & Clean HTML - Ultimate Utility Nexus</title>
+    <meta name="description" content="Format and beautify HTML code. Clean up messy HTML with proper indentation. Free online HTML formatter.">
+    <meta name="keywords" content="html beautifier, html formatter, format html, clean html, html prettifier, html tidy">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/html-beautifier.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%90%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #334155; --text-primary: #f8fafc; --text-secondary: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+        .header-ad { width: 100%; background: var(--bg-secondary); border-bottom: 2px dashed var(--accent); padding: 15px; text-align: center; }
+        .ad-banner { max-width: 728px; height: 90px; margin: 0 auto; border: 2px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 14px; background: rgba(56, 189, 248, 0.05); }
+        nav { background: var(--bg-secondary); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .back-link { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 1200px; margin: 0 auto; padding: 2rem; }
+        .tool-header { text-align: center; margin-bottom: 2rem; }
+        .tool-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .controls { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: var(--accent); color: var(--bg-primary); }
+        .btn-primary:hover { background: var(--accent-hover); }
+        .btn-secondary { background: var(--bg-card); color: var(--text-primary); }
+        .editor-container { display: grid; grid-template-columns: 1fr 1fr; gap: 1rem; margin-bottom: 1rem; }
+        @media (max-width: 768px) { .editor-container { grid-template-columns: 1fr; } }
+        .editor-panel { background: var(--bg-secondary); border-radius: 12px; overflow: hidden; }
+        .editor-header { background: var(--bg-card); padding: 0.75rem 1rem; display: flex; justify-content: space-between; align-items: center; }
+        .editor-header h3 { font-size: 0.9rem; color: var(--text-secondary); }
+        .editor-actions { display: flex; gap: 0.5rem; }
+        .editor-actions button { background: var(--bg-primary); border: none; color: var(--accent); padding: 0.25rem 0.75rem; border-radius: 4px; cursor: pointer; font-size: 0.8rem; }
+        .editor-actions button:hover { background: var(--accent); color: var(--bg-primary); }
+        textarea { width: 100%; min-height: 300px; padding: 1rem; border: none; background: var(--bg-primary); color: var(--text-primary); font-family: 'Consolas', monospace; font-size: 14px; resize: vertical; outline: none; }
+        .options { display: flex; gap: 1rem; justify-content: center; flex-wrap: wrap; margin-bottom: 1rem; }
+        .option { display: flex; align-items: center; gap: 0.5rem; }
+        .option input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+        .footer-ad { width: 100%; padding: 2rem; background: var(--bg-secondary); margin-top: 3rem; }
+        .info-section { margin-top: 3rem; padding: 2rem; background: var(--bg-secondary); border-radius: 12px; }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) { .tool-header h1 { font-size: 1.8rem; } .ad-banner { height: 50px; font-size: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <nav><a href="index.html" class="logo"><span>🛠️</span> Ultimate Utility Nexus</a><a href="index.html#dev-tools" class="back-link">← Back to Tools</a></nav>
+    <div class="container">
+        <div class="tool-header"><h1>🌐 HTML Beautifier</h1><p>Format and clean up HTML code with proper indentation.</p></div>
+        <div class="controls">
+            <button class="btn btn-primary" id="beautifyBtn">Beautify</button>
+            <button class="btn btn-secondary" id="minifyBtn">Minify</button>
+            <button class="btn btn-secondary" id="clearBtn">Clear</button>
+        </div>
+        <div class="options">
+            <label class="option"><input type="checkbox" id="indentSize" checked><span>4 spaces indent</span></label>
+            <label class="option"><input type="checkbox" id="preserveNewlines"><span>Preserve newlines</span></label>
+        </div>
+        <div class="editor-container">
+            <div class="editor-panel"><div class="editor-header"><h3>Input HTML</h3><div class="editor-actions"><button onclick="pasteInput()">Paste</button></div></div><textarea id="inputHtml" placeholder="Paste your HTML here..."></textarea></div>
+            <div class="editor-panel"><div class="editor-header"><h3>Formatted Output</h3><div class="editor-actions"><button onclick="copyOutput()">Copy</button><button onclick="downloadOutput()">Download</button></div></div><textarea id="outputHtml" readonly placeholder="Result will appear here..."></textarea></div>
+        </div>
+        <div class="info-section"><h2>About HTML Beautifier</h2><p>Format and clean up your HTML code with proper indentation and structure.</p><p><strong>Features:</strong></p><p>• Proper indentation<br>• Tag alignment<br>• Attribute formatting<br>• Minification option<br>• 100% client-side processing</p></div>
+    </div>
+    <div class="footer-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <script>
+        const inputHtml = document.getElementById('inputHtml');
+        const outputHtml = document.getElementById('outputHtml');
+        const beautifyBtn = document.getElementById('beautifyBtn');
+        const minifyBtn = document.getElementById('minifyBtn');
+        const clearBtn = document.getElementById('clearBtn');
+        beautifyBtn.addEventListener('click', () => { outputHtml.value = formatHTML(inputHtml.value, false); });
+        minifyBtn.addEventListener('click', () => { outputHtml.value = formatHTML(inputHtml.value, true); });
+        clearBtn.addEventListener('click', () => { inputHtml.value = ''; outputHtml.value = ''; });
+        function formatHTML(html, minify) {
+            if (!html.trim()) return '';
+            let formatted = '';
+            let indent = 0;
+            const indentSize = document.getElementById('indentSize').checked ? 4 : 2;
+            const tab = ' '.repeat(indentSize);
+            html.split(/>\s*</).forEach((element, index) => {
+                if (element.match(/^\/\w/)) indent--;
+                if (!minify) formatted += new Array(indent + 1).join(tab);
+                formatted += '<' + element + '>';
+                if (!minify) formatted += '\n';
+                if (element.match(/^<?\w[^>]*[^\/]$/) && !element.startsWith('input') && !element.startsWith('img') && !element.startsWith('br') && !element.startsWith('hr') && !element.startsWith('meta') && !element.startsWith('link')) indent++;
+            });
+            return minify ? formatted.replace(/\n/g, '').replace(/>\s+</g, '><').trim() : formatted.trim();
+        }
+        async function pasteInput() { try { inputHtml.value = await navigator.clipboard.readText(); } catch (err) { alert('Failed to read clipboard'); } }
+        function copyOutput() { navigator.clipboard.writeText(outputHtml.value); alert('Copied!'); }
+        function downloadOutput() { const blob = new Blob([outputHtml.value], { type: 'text/html' }); const url = URL.createObjectURL(blob); const a = document.createElement('a'); a.href = url; a.download = 'formatted.html'; a.click(); URL.revokeObjectURL(url); }
+    </script>
+</body>
+</html>

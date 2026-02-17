@@ -1,0 +1,400 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Free Privacy Policy Generator - Create professional GDPR-compliant privacy policies for your website or app. Customizable templates, instant generation, 100% free.">
+    <meta name="keywords" content="privacy policy generator, GDPR compliance, privacy policy template, free privacy policy, website legal, data protection policy, cookie policy generator, terms of service, legal document generator, privacy notice creator">
+    <title>Privacy Policy Generator | Ultimate Utility Nexus</title>
+    <style>
+        :root {
+            --bg-primary: #0f172a;
+            --bg-secondary: #1e293b;
+            --bg-card: #334155;
+            --text-primary: #f8fafc;
+            --text-secondary: #94a3b8;
+            --accent: #38bdf8;
+            --accent-hover: #0ea5e9;
+            --danger: #ef4444;
+            --success: #22c55e;
+        }
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            min-height: 100vh;
+        }
+        .header-ad { background: var(--bg-secondary); padding: 10px; text-align: center; border-bottom: 1px solid var(--bg-card); }
+        .ad-banner { background: linear-gradient(135deg, var(--bg-card), #475569); padding: 8px 20px; border-radius: 8px; display: inline-block; font-size: 0.85rem; color: var(--accent); }
+        nav { background: var(--bg-secondary); padding: 15px 20px; display: flex; align-items: center; justify-content: space-between; border-bottom: 1px solid var(--bg-card); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; }
+        .back-link { color: var(--text-secondary); text-decoration: none; font-size: 0.9rem; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 900px; margin: 0 auto; padding: 30px 20px; }
+        .tool-header { text-align: center; margin-bottom: 30px; }
+        .tool-header h1 { font-size: 2rem; margin-bottom: 10px; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .form-card { background: var(--bg-secondary); border-radius: 16px; padding: 30px; margin-bottom: 20px; border: 1px solid var(--bg-card); }
+        .form-group { margin-bottom: 20px; }
+        .form-group label { display: block; margin-bottom: 8px; font-weight: 500; }
+        .form-group input, .form-group select, .form-group textarea {
+            width: 100%; padding: 12px 15px; border: 1px solid var(--bg-card);
+            border-radius: 8px; background: var(--bg-card); color: var(--text-primary);
+            font-size: 1rem; font-family: inherit;
+        }
+        .form-group input:focus, .form-group select:focus, .form-group textarea:focus {
+            outline: none; border-color: var(--accent);
+        }
+        .form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+        .checkbox-group { display: flex; flex-wrap: wrap; gap: 15px; margin-top: 10px; }
+        .checkbox-item { display: flex; align-items: center; gap: 8px; }
+        .checkbox-item input[type="checkbox"] { width: 18px; height: 18px; accent-color: var(--accent); }
+        .btn-primary {
+            background: linear-gradient(135deg, var(--accent), var(--accent-hover));
+            color: white; border: none; padding: 15px 40px; border-radius: 10px;
+            font-size: 1rem; font-weight: 600; cursor: pointer; transition: all 0.3s;
+        }
+        .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 10px 30px rgba(56, 189, 248, 0.3); }
+        .btn-secondary {
+            background: var(--bg-card); color: var(--text-primary); border: 1px solid var(--bg-card);
+            padding: 12px 25px; border-radius: 8px; font-size: 0.95rem; cursor: pointer; transition: all 0.3s;
+        }
+        .btn-secondary:hover { background: var(--accent); }
+        .output-card { background: var(--bg-secondary); border-radius: 16px; padding: 25px; margin-top: 20px; border: 1px solid var(--bg-card); display: none; }
+        .output-header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 15px; }
+        .output-header h3 { color: var(--accent); }
+        .policy-content {
+            background: var(--bg-card); border-radius: 10px; padding: 20px;
+            max-height: 500px; overflow-y: auto; white-space: pre-wrap;
+            font-family: 'Georgia', serif; line-height: 1.8; font-size: 0.95rem;
+        }
+        .action-buttons { display: flex; gap: 10px; margin-top: 15px; }
+        .processing-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(15, 23, 42, 0.95); display: none;
+            flex-direction: column; align-items: center; justify-content: center; z-index: 1000;
+        }
+        .processing-overlay.active { display: flex; }
+        .spinner { width: 60px; height: 60px; border: 4px solid var(--bg-card); border-top-color: var(--accent); border-radius: 50%; animation: spin 1s linear infinite; margin-bottom: 20px; }
+        @keyframes spin { to { transform: rotate(360deg); } }
+        .processing-text { font-size: 1.2rem; color: var(--accent); margin-bottom: 30px; }
+        .ad-slot { background: var(--bg-card); padding: 20px 40px; border-radius: 10px; text-align: center; color: var(--text-secondary); }
+        .modal-overlay {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: rgba(0, 0, 0, 0.8); display: none;
+            align-items: center; justify-content: center; z-index: 1001;
+        }
+        .modal-overlay.active { display: flex; }
+        .modal { background: var(--bg-secondary); border-radius: 16px; padding: 30px; max-width: 400px; width: 90%; text-align: center; position: relative; }
+        .modal-close { position: absolute; top: 15px; right: 15px; background: none; border: none; color: var(--text-secondary); font-size: 1.5rem; cursor: pointer; }
+        .modal-close:hover { color: var(--danger); }
+        .modal-ad { background: var(--bg-card); padding: 15px; border-radius: 8px; margin: 15px 0; font-size: 0.85rem; color: var(--text-secondary); }
+        .success-icon { font-size: 3rem; color: var(--success); margin-bottom: 15px; }
+        .info-section { background: var(--bg-secondary); border-radius: 12px; padding: 20px; margin-top: 30px; border: 1px solid var(--bg-card); }
+        .info-section h3 { color: var(--accent); margin-bottom: 10px; }
+        .info-section ul { margin-left: 20px; color: var(--text-secondary); }
+        .info-section li { margin-bottom: 5px; }
+        @media (max-width: 768px) { .form-row { grid-template-columns: 1fr; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Premium Digital Solutions for Modern Businesses</div>
+    </div>
+    
+    <nav>
+        <a href="index.html" class="logo">⚡ Ultimate Utility Nexus</a>
+        <a href="index.html" class="back-link">← Back to Dashboard</a>
+    </nav>
+
+    <div class="container">
+        <div class="tool-header">
+            <h1>🔒 Privacy Policy Generator</h1>
+            <p>Create professional, GDPR-compliant privacy policies in minutes</p>
+        </div>
+
+        <div class="form-card">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="companyName">Company/Website Name *</label>
+                    <input type="text" id="companyName" placeholder="e.g., Acme Inc.">
+                </div>
+                <div class="form-group">
+                    <label for="websiteUrl">Website URL *</label>
+                    <input type="url" id="websiteUrl" placeholder="e.g., https://example.com">
+                </div>
+            </div>
+            
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="companyEmail">Contact Email *</label>
+                    <input type="email" id="companyEmail" placeholder="privacy@example.com">
+                </div>
+                <div class="form-group">
+                    <label for="companyAddress">Business Address (Optional)</label>
+                    <input type="text" id="companyAddress" placeholder="123 Main St, City, Country">
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Data Collection Practices</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="checkbox" id="collectPersonal" checked> Personal Info</label>
+                    <label class="checkbox-item"><input type="checkbox" id="collectCookies" checked> Cookies</label>
+                    <label class="checkbox-item"><input type="checkbox" id="collectAnalytics"> Analytics</label>
+                    <label class="checkbox-item"><input type="checkbox" id="collectPayment"> Payment Info</label>
+                    <label class="checkbox-item"><input type="checkbox" id="collectLocation"> Location Data</label>
+                    <label class="checkbox-item"><input type="checkbox" id="collectSocial"> Social Media</label>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label>Third-Party Services</label>
+                <div class="checkbox-group">
+                    <label class="checkbox-item"><input type="checkbox" id="useGoogle"> Google Analytics</label>
+                    <label class="checkbox-item"><input type="checkbox" id="useFacebook"> Facebook Pixel</label>
+                    <label class="checkbox-item"><input type="checkbox" id="useStripe"> Stripe/PayPal</label>
+                    <label class="checkbox-item"><input type="checkbox" id="useAWS"> AWS/Cloud Services</label>
+                    <label class="checkbox-item"><input type="checkbox" id="useMailchimp"> Email Marketing</label>
+                </div>
+            </div>
+
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="dataRetention">Data Retention Period</label>
+                    <select id="dataRetention">
+                        <option value="1year">1 Year</option>
+                        <option value="2years" selected>2 Years</option>
+                        <option value="5years">5 Years</option>
+                        <option value="indefinite">Indefinite (until deletion request)</option>
+                    </select>
+                </div>
+                <div class="form-group">
+                    <label for="policyDate">Effective Date</label>
+                    <input type="date" id="policyDate">
+                </div>
+            </div>
+
+            <button class="btn-primary" id="generateBtn" style="width: 100%;">Generate Privacy Policy</button>
+        </div>
+
+        <div class="output-card" id="outputCard">
+            <div class="output-header">
+                <h3>📄 Generated Privacy Policy</h3>
+            </div>
+            <div class="policy-content" id="policyContent"></div>
+            <div class="action-buttons">
+                <button class="btn-primary" id="copyBtn">📋 Copy to Clipboard</button>
+                <button class="btn-secondary" id="downloadBtn">💾 Download as HTML</button>
+            </div>
+        </div>
+
+        <div class="info-section">
+            <h3>ℹ️ About This Tool</h3>
+            <ul>
+                <li>Generates comprehensive privacy policies compliant with GDPR, CCPA, and other regulations</li>
+                <li>Customizable based on your actual data collection practices</li>
+                <li>Includes all required sections: data collection, usage, cookies, third parties, user rights</li>
+                <li>100% free with no registration required</li>
+                <li>Review with a legal professional before publishing</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="processing-overlay" id="processingOverlay">
+        <div class="spinner"></div>
+        <div class="processing-text">Generating Legal Document...</div>
+        <div class="ad-slot">📢 Advertisement Space - Contact JIBAN70</div>
+    </div>
+
+    <div class="modal-overlay" id="successModal">
+        <div class="modal">
+            <button class="modal-close" id="modalClose">✕</button>
+            <div class="success-icon">✓</div>
+            <h3>Policy Generated!</h3>
+            <div class="modal-ad">📢 SPONSOR JIBAN70 - Professional Legal Services</div>
+            <p style="color: var(--text-secondary); margin-bottom: 20px;">Your privacy policy is ready!</p>
+            <button class="btn-primary" id="modalActionBtn">View Policy</button>
+        </div>
+    </div>
+
+    <div class="header-ad" style="margin-top: 40px;">
+        <div class="ad-banner">📢 SPONSOR JIBAN70 - Transform Your Digital Presence Today</div>
+    </div>
+
+    <script>
+        document.getElementById('policyDate').valueAsDate = new Date();
+        
+        const generateBtn = document.getElementById('generateBtn');
+        const processingOverlay = document.getElementById('processingOverlay');
+        const successModal = document.getElementById('successModal');
+        const modalClose = document.getElementById('modalClose');
+        const modalActionBtn = document.getElementById('modalActionBtn');
+        const outputCard = document.getElementById('outputCard');
+        const policyContent = document.getElementById('policyContent');
+        const copyBtn = document.getElementById('copyBtn');
+        const downloadBtn = document.getElementById('downloadBtn');
+
+        function generatePolicy() {
+            const companyName = document.getElementById('companyName').value;
+            const websiteUrl = document.getElementById('websiteUrl').value;
+            const companyEmail = document.getElementById('companyEmail').value;
+            const companyAddress = document.getElementById('companyAddress').value;
+            const policyDate = document.getElementById('policyDate').value;
+            
+            if (!companyName || !websiteUrl || !companyEmail) {
+                alert('Please fill in all required fields');
+                return null;
+            }
+
+            const dataPractices = [];
+            if (document.getElementById('collectPersonal').checked) dataPractices.push('personal identification information');
+            if (document.getElementById('collectCookies').checked) dataPractices.push('cookies and usage data');
+            if (document.getElementById('collectAnalytics').checked) dataPractices.push('analytics and behavioral data');
+            if (document.getElementById('collectPayment').checked) dataPractices.push('payment and billing information');
+            if (document.getElementById('collectLocation').checked) dataPractices.push('geolocation data');
+            if (document.getElementById('collectSocial').checked) dataPractices.push('social media profile information');
+
+            const thirdParties = [];
+            if (document.getElementById('useGoogle').checked) thirdParties.push('Google Analytics for website traffic analysis');
+            if (document.getElementById('useFacebook').checked) thirdParties.push('Facebook Pixel for advertising optimization');
+            if (document.getElementById('useStripe').checked) thirdParties.push('Stripe and PayPal for secure payment processing');
+            if (document.getElementById('useAWS').checked) thirdParties.push('Amazon Web Services for cloud hosting and data storage');
+            if (document.getElementById('useMailchimp').checked) thirdParties.push('Mailchimp for email marketing communications');
+
+            const retention = document.getElementById('dataRetention').value;
+            const retentionText = {
+                '1year': 'one year',
+                '2years': 'two years',
+                '5years': 'five years',
+                'indefinite': 'an indefinite period until you request deletion'
+            }[retention];
+
+            return `PRIVACY POLICY
+
+Effective Date: ${policyDate}
+
+1. INTRODUCTION
+
+${companyName} ("we," "our," or "us") respects your privacy and is committed to protecting your personal data. This Privacy Policy explains how we collect, use, disclose, and safeguard your information when you visit our website ${websiteUrl}.
+
+2. INFORMATION WE COLLECT
+
+We collect the following types of information:
+${dataPractices.length > 0 ? dataPractices.map(p => '- ' + p.charAt(0).toUpperCase() + p.slice(1)).join('\n') : '- No data collection specified'}
+
+3. HOW WE USE YOUR INFORMATION
+
+We use the collected information to:
+- Provide and maintain our services
+- Improve user experience and website functionality
+- Communicate with you about updates and promotions
+- Process transactions and send related information
+- Comply with legal obligations
+- Detect and prevent fraud and security incidents
+
+4. COOKIES AND TRACKING TECHNOLOGIES
+
+${document.getElementById('collectCookies').checked ? 
+`We use cookies and similar tracking technologies to track activity on our website and hold certain information. You can instruct your browser to refuse all cookies or to indicate when a cookie is being sent.` : 
+`We do not use cookies or tracking technologies on our website.`}
+
+5. THIRD-PARTY SERVICES
+
+${thirdParties.length > 0 ? 
+`We may share your information with third-party service providers:\n` + thirdParties.map(t => '- ' + t).join('\n') : 
+`We do not share your information with third-party service providers.`}
+
+6. DATA RETENTION
+
+We retain your personal data for ${retentionText} or as long as necessary to fulfill the purposes outlined in this Privacy Policy.
+
+7. YOUR DATA PROTECTION RIGHTS
+
+Depending on your location, you may have the following rights:
+- Right to access your personal data
+- Right to rectification of inaccurate data
+- Right to erasure ("right to be forgotten")
+- Right to restrict processing
+- Right to data portability
+- Right to object to processing
+
+8. DATA SECURITY
+
+We implement appropriate technical and organizational measures to protect your personal data against unauthorized access, alteration, disclosure, or destruction.
+
+9. CHILDREN'S PRIVACY
+
+Our services are not intended for children under 13 years of age. We do not knowingly collect personal information from children under 13.
+
+10. CHANGES TO THIS PRIVACY POLICY
+
+We may update this Privacy Policy from time to time. We will notify you of any changes by posting the new policy on this page and updating the effective date.
+
+11. CONTACT US
+
+If you have any questions about this Privacy Policy, please contact us:
+${companyAddress ? '- Address: ' + companyAddress + '\n' : ''}- Email: ${companyEmail}
+- Website: ${websiteUrl}
+
+© ${new Date().getFullYear()} ${companyName}. All rights reserved.`;
+        }
+
+        generateBtn.addEventListener('click', () => {
+            const policy = generatePolicy();
+            if (!policy) return;
+            
+            processingOverlay.classList.add('active');
+            
+            setTimeout(() => {
+                processingOverlay.classList.remove('active');
+                policyContent.textContent = policy;
+                outputCard.style.display = 'block';
+                outputCard.scrollIntoView({ behavior: 'smooth' });
+                successModal.classList.add('active');
+            }, 2500);
+        });
+
+        modalClose.addEventListener('click', () => successModal.classList.remove('active'));
+        modalActionBtn.addEventListener('click', () => {
+            successModal.classList.remove('active');
+            outputCard.scrollIntoView({ behavior: 'smooth' });
+        });
+
+        copyBtn.addEventListener('click', () => {
+            navigator.clipboard.writeText(policyContent.textContent).then(() => {
+                copyBtn.textContent = '✓ Copied!';
+                setTimeout(() => copyBtn.textContent = '📋 Copy to Clipboard', 2000);
+            });
+        });
+
+        downloadBtn.addEventListener('click', () => {
+            const companyName = document.getElementById('companyName').value;
+            const htmlContent = `<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="UTF-8">
+    <title>Privacy Policy - ${companyName}</title>
+    <style>
+        body { font-family: Arial, sans-serif; max-width: 800px; margin: 0 auto; padding: 40px 20px; line-height: 1.6; }
+        h1 { color: #333; border-bottom: 2px solid #38bdf8; padding-bottom: 10px; }
+        pre { white-space: pre-wrap; font-family: inherit; }
+    </style>
+</head>
+<body>
+    <h1>Privacy Policy</h1>
+    <pre>${policyContent.textContent.replace(/</g, '&lt;').replace(/>/g, '&gt;')}</pre>
+</body>
+</html>`;
+            const blob = new Blob([htmlContent], { type: 'text/html' });
+            const url = URL.createObjectURL(blob);
+            const a = document.createElement('a');
+            a.href = url;
+            a.download = 'privacy-policy.html';
+            a.click();
+            URL.revokeObjectURL(url);
+        });
+    </script>
+</body>
+</html>

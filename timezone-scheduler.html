@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Timezone Scheduler | Schedule Across Time Zones - Ultimate Utility Nexus</title>
+    <meta name="description" content="Schedule meetings across different time zones. Convert times and find the best meeting time for everyone.">
+    <meta name="keywords" content="timezone scheduler, meeting scheduler, time zone converter, schedule meeting, world clock">
+    <meta name="author" content="Jiban70">
+    <meta name="robots" content="index, follow">
+    <link rel="canonical" href="https://jiban70.github.io/ultimate-utility-nexus/timezone-scheduler.html">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ctext y='.9em' font-size='90'%3E%F0%9F%8C%8D%3C/text%3E%3C/svg%3E">
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        :root { --bg-primary: #0f172a; --bg-secondary: #1e293b; --bg-card: #334155; --text-primary: #f8fafc; --text-secondary: #94a3b8; --accent: #38bdf8; --accent-hover: #0ea5e9; --danger: #ef4444; --success: #22c55e; }
+        body { font-family: 'Segoe UI', system-ui, -apple-system, sans-serif; background-color: var(--bg-primary); color: var(--text-primary); line-height: 1.6; min-height: 100vh; }
+        .header-ad { width: 100%; background: var(--bg-secondary); border-bottom: 2px dashed var(--accent); padding: 15px; text-align: center; }
+        .ad-banner { max-width: 728px; height: 90px; margin: 0 auto; border: 2px dashed var(--accent); border-radius: 8px; display: flex; align-items: center; justify-content: center; color: var(--accent); font-size: 14px; background: rgba(56, 189, 248, 0.05); }
+        nav { background: var(--bg-secondary); padding: 1rem 2rem; display: flex; justify-content: space-between; align-items: center; position: sticky; top: 0; z-index: 1000; box-shadow: 0 2px 20px rgba(0,0,0,0.3); }
+        .logo { font-size: 1.5rem; font-weight: bold; color: var(--accent); text-decoration: none; display: flex; align-items: center; gap: 10px; }
+        .back-link { color: var(--text-secondary); text-decoration: none; display: flex; align-items: center; gap: 5px; transition: color 0.3s; }
+        .back-link:hover { color: var(--accent); }
+        .container { max-width: 900px; margin: 0 auto; padding: 2rem; }
+        .tool-header { text-align: center; margin-bottom: 2rem; }
+        .tool-header h1 { font-size: 2.5rem; margin-bottom: 0.5rem; color: var(--accent); }
+        .tool-header p { color: var(--text-secondary); }
+        .converter-card { background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .time-row { display: grid; grid-template-columns: 1fr auto 1fr; gap: 1rem; align-items: end; margin-bottom: 1rem; }
+        @media (max-width: 600px) { .time-row { grid-template-columns: 1fr; } }
+        .input-group { display: flex; flex-direction: column; gap: 0.5rem; }
+        .input-group label { color: var(--text-secondary); font-size: 0.9rem; }
+        .input-group input, .input-group select { padding: 0.75rem; border: 1px solid var(--bg-card); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); font-size: 1rem; }
+        .swap-btn { padding: 0.75rem; background: var(--bg-card); border: none; border-radius: 8px; color: var(--accent); cursor: pointer; font-size: 1.2rem; }
+        .swap-btn:hover { background: var(--accent); color: var(--bg-primary); }
+        .result-display { background: var(--bg-primary); border-radius: 8px; padding: 1rem; text-align: center; margin-top: 1rem; }
+        .result-display .value { font-size: 1.5rem; color: var(--accent); font-weight: bold; }
+        .meeting-times { background: var(--bg-secondary); border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem; }
+        .meeting-times h3 { color: var(--accent); margin-bottom: 1rem; }
+        .timezone-list { display: flex; flex-direction: column; gap: 0.75rem; }
+        .timezone-item { display: flex; justify-content: space-between; align-items: center; padding: 0.75rem 1rem; background: var(--bg-primary); border-radius: 8px; }
+        .timezone-item .name { color: var(--text-secondary); }
+        .timezone-item .time { font-family: monospace; font-size: 1.1rem; color: var(--accent); }
+        .add-timezone { display: flex; gap: 0.5rem; margin-top: 1rem; }
+        .add-timezone select { flex: 1; padding: 0.75rem; border: 1px solid var(--bg-card); border-radius: 8px; background: var(--bg-primary); color: var(--text-primary); }
+        .btn { padding: 0.75rem 1.5rem; border: none; border-radius: 8px; font-size: 1rem; font-weight: bold; cursor: pointer; transition: all 0.3s; }
+        .btn-primary { background: var(--accent); color: var(--bg-primary); }
+        .btn-secondary { background: var(--bg-card); color: var(--text-primary); }
+        .footer-ad { width: 100%; padding: 2rem; background: var(--bg-secondary); margin-top: 3rem; }
+        .info-section { margin-top: 3rem; padding: 2rem; background: var(--bg-secondary); border-radius: 12px; }
+        .info-section h2 { color: var(--accent); margin-bottom: 1rem; }
+        .info-section p { color: var(--text-secondary); margin-bottom: 1rem; line-height: 1.8; }
+        @media (max-width: 768px) { .tool-header h1 { font-size: 1.8rem; } .ad-banner { height: 50px; font-size: 12px; } }
+    </style>
+</head>
+<body>
+    <div class="header-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <nav><a href="index.html" class="logo"><span>🛠️</span> Ultimate Utility Nexus</a><a href="index.html#text-tools" class="back-link">← Back to Tools</a></nav>
+    <div class="container">
+        <div class="tool-header"><h1>🌍 Timezone Scheduler</h1><p>Schedule meetings across different time zones.</p></div>
+        <div class="converter-card">
+            <div class="time-row">
+                <div class="input-group"><label>Date & Time</label><input type="datetime-local" id="dateTime"></div>
+                <div class="input-group"><label>From Timezone</label><select id="fromTimezone"></select></div>
+                <button class="swap-btn" id="swapBtn">⇄</button>
+            </div>
+            <div class="result-display"><div class="value" id="resultText">Select a date and time</div></div>
+        </div>
+        <div class="meeting-times">
+            <h3>Meeting Times Across Timezones</h3>
+            <div class="timezone-list" id="timezoneList"></div>
+            <div class="add-timezone"><select id="addTimezone"></select><button class="btn btn-primary" id="addBtn">Add</button></div>
+        </div>
+        <div class="info-section"><h2>About Timezone Scheduler</h2><p>Schedule meetings across different time zones with ease. Find the best time for everyone.</p><p><strong>Features:</strong></p><p>• Convert between time zones<br>• Add multiple time zones<br>• See local times for all participants<br>• 100% client-side processing</p></div>
+    </div>
+    <div class="footer-ad"><div class="ad-banner">📢 SPONSOR JIBAN70: Reach 100M+ Users | Email: sponsor.me.website@gmail.com</div></div>
+    <script>
+        const timezones = ['UTC', 'America/New_York', 'America/Chicago', 'America/Denver', 'America/Los_Angeles', 'America/Toronto', 'America/Mexico_City', 'America/Sao_Paulo', 'Europe/London', 'Europe/Paris', 'Europe/Berlin', 'Europe/Moscow', 'Europe/Istanbul', 'Asia/Dubai', 'Asia/Karachi', 'Asia/Kolkata', 'Asia/Bangkok', 'Asia/Singapore', 'Asia/Shanghai', 'Asia/Tokyo', 'Asia/Seoul', 'Australia/Sydney', 'Pacific/Auckland'];
+        const dateTime = document.getElementById('dateTime');
+        const fromTimezone = document.getElementById('fromTimezone');
+        const swapBtn = document.getElementById('swapBtn');
+        const resultText = document.getElementById('resultText');
+        const timezoneList = document.getElementById('timezoneList');
+        const addTimezone = document.getElementById('addTimezone');
+        const addBtn = document.getElementById('addBtn');
+        let selectedTimezones = ['America/New_York', 'Europe/London', 'Asia/Tokyo'];
+        function populateTimezones() { timezones.forEach(tz => { fromTimezone.add(new Option(tz, tz)); addTimezone.add(new Option(tz, tz)); }); fromTimezone.value = Intl.DateTimeFormat().resolvedOptions().timeZone; }
+        function updateTimes() { if (!dateTime.value) return; const date = new Date(dateTime.value); const fromTz = fromTimezone.value; resultText.textContent = date.toLocaleString('en-US', { timeZone: fromTz, dateStyle: 'full', timeStyle: 'short' }); timezoneList.innerHTML = ''; selectedTimezones.forEach(tz => { const localTime = date.toLocaleString('en-US', { timeZone: tz, dateStyle: 'short', timeStyle: 'short' }); const item = document.createElement('div'); item.className = 'timezone-item'; item.innerHTML = `<span class="name">${tz}</span><span class="time">${localTime}</span>`; timezoneList.appendChild(item); }); }
+        dateTime.addEventListener('change', updateTimes);
+        fromTimezone.addEventListener('change', updateTimes);
+        swapBtn.addEventListener('click', () => { const temp = fromTimezone.value; fromTimezone.value = selectedTimezones[0]; selectedTimezones[0] = temp; updateTimes(); });
+        addBtn.addEventListener('click', () => { const tz = addTimezone.value; if (!selectedTimezones.includes(tz)) { selectedTimezones.push(tz); updateTimes(); } });
+        dateTime.value = new Date().toISOString().slice(0, 16);
+        populateTimezones();
+        updateTimes();
+    </script>
+</body>
+</html>
